@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0ea5e9" />
+    <meta
+      name="description"
+      content="متجر السلامة - أفضل منتجات السلامة والحماية بجودة عالية وأسعار منافسة. نوفر معدات السلامة المهنية والوقاية من الحريق."
+    />
+    <meta
+      name="keywords"
+      content="منتجات السلامة, معدات وقاية, خوذات أمان, نظارات حماية, أحذية سلامة, إطفاء حريق, معدات صناعية"
+    />
+    <meta name="author" content="Absallam [github.com/absallam1999]" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="ar" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="متجر بروتكتا - Protacta Store" />
+    <meta
+      property="og:description"
+      content="أفضل منتجات السلامة والحماية بجودة عالية وأسعار منافسة"
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:url" content="https://protacta.com" />
+    <meta property="og:site_name" content="Protacta Store" />
+    <meta property="og:locale" content="ar_EG" />
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Protacta Store" />
+    <meta
+      name="twitter:description"
+      content="أفضل منتجات السلامة والحماية بجودة عالية وأسعار منافسة"
+    />
+    <meta name="twitter:image" content="/twitter-image.jpg" />
+    <meta name="twitter:site" content="@protacta" />
+
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="114x114"
+      href="/apple-icon-114x114.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="120x120"
+      href="/apple-icon-120x120.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="144x144"
+      href="/apple-icon-144x144.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="152x152"
+      href="/apple-icon-152x152.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="/apple-icon-180x180.png"
+    />
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="./manifest.json" />
+
+    <!-- Preconnect to External Domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "متجر بروتكتا",
+        "description": "متجر متخصص في بيع منتجات السلامة والحماية المهنية",
+        "url": "https://protacta.com",
+        "telephone": "+201060917992",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Al-Thawra St, Al-Mahmoudiah 22718, Al-Behira",
+          "addressLocality": "محافظة البحيرة, مصر",
+          "addressRegion": "مركز المحمودية - محافظة البحيرة - مصر",
+          "postalCode": "22718",
+          "addressCountry": "EG"
+        },
+        "openingHours": ["Mo-Fr 08:00-18:00", "Sa 09:00-14:00"],
+        "priceRange": "$$",
+        "currenciesAccepted": "EGP",
+        "paymentAccepted": "Cash, Credit Card, Paymob",
+        "hasMap": "google.com/maps?q=المحمودية,البحيرة,مصر"
+      }
+    </script>
+
+    <title>متجر بروتكتا - Protacta Store | أفضل منتجات السلامة والحماية</title>
+
+    <!-- Critical CSS for Initial Render -->
+    <style>
+      body {
+        margin: 0;
+        font-family: "Tajawal", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        direction: rtl;
+        text-align: right;
+        background-color: #ffffff;
+        color: #1f2937;
+      }
+
+      body:not(.app-loaded) {
+        overflow: hidden;
+      }
+
+      body.app-loaded {
+        overflow: auto;
+      }
+      [data-theme="dark"] body {
+        background-color: #111827;
+        color: #f9fafb;
+      }
+
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          -45deg,
+          #0ea5e9,
+          #0c4a6e,
+          #0369a1,
+          #0d9488,
+          #0ea5e9
+        );
+        background-size: 500% 500%;
+        animation: gradientFlow 8s ease infinite;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        overflow: hidden;
+      }
+
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .loading-container {
+        text-align: center;
+        padding: 2rem;
+        max-width: 90%;
+      }
+
+      .loading-logo {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 1.5rem;
+        background: url("/logo-white.svg") center/contain no-repeat;
+        background-size: 70%;
+        position: relative;
+        opacity: 0;
+        animation: logoReveal 1s ease-out 0.2s forwards;
+      }
+
+      .loading-logo::before {
+        content: "";
+        position: absolute;
+        inset: -10px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.4) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        opacity: 0;
+        animation: glowPulse 2s ease-in-out infinite 1.2s;
+      }
+
+      .loading-logo::after {
+        content: "P";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 52px;
+        color: white;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      @keyframes logoReveal {
+        from {
+          opacity: 0;
+          transform: scale(0.8) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(1.1);
+        }
+      }
+
+      .loading-spinner {
+        width: 64px;
+        height: 64px;
+        border: 4px solid transparent;
+        border-top: 4px solid #ffffff;
+        border-right: 4px solid rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        position: relative;
+        margin: 1.5rem auto;
+        opacity: 0;
+        animation:
+          fadeInUp 0.8s ease-out 0.6s forwards,
+          spin3D 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+          depthPulse 2.5s ease-in-out infinite;
+      }
+
+      .loading-spinner::before {
+        content: "";
+        position: absolute;
+        inset: 8px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: spinReverse 1.8s linear infinite;
+      }
+
+      @keyframes spin3D {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes spinReverse {
+        to {
+          transform: rotate(-360deg);
+        }
+      }
+
+      @keyframes depthPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 0 35px rgba(255, 255, 255, 0.7),
+            0 0 50px rgba(14, 165, 233, 0.3);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .loading-text {
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 0.5rem 0;
+        letter-spacing: 0.8px;
+        opacity: 0;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        animation: fadeInUp 0.8s ease-out 0.8s forwards;
+      }
+
+      .loading-subtitle {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 0.5rem;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease-out 1s forwards;
+      }
+
+      .loading-progress {
+        width: 200px;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 2rem auto 0;
+        opacity: 0;
+        backdrop-filter: blur(4px);
+        animation: fadeInUp 0.8s ease-out 1.2s forwards;
+      }
+
+      .loading-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #ffffff, #a5f3fc);
+        border-radius: 2px;
+        position: relative;
+        animation: progressFill 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+      }
+
+      .loading-progress-fill::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 30px;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.8)
+        );
+        animation: shimmer 1.5s infinite;
+      }
+
+      @keyframes progressFill {
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .app-loaded #loading-screen {
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.7s ease-out;
+        pointer-events: none;
+      }
+
+      #root {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      * {
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+      }
+      [data-theme="light"] {
+        color-scheme: light;
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <!-- Loading Screen -->
+    <div id="loading-screen" role="status" aria-label="جاري تحميل متجر بروتكتا">
+      <div class="loading-container">
+        <div class="loading-logo" aria-hidden="true"></div>
+        <div class="loading-spinner" aria-hidden="true"></div>
+
+        <div class="loading-text">جاري تحميل متجر بروتكتا...</div>
+        <div class="loading-subtitle">أفضل منتجات السلامة في انتظارك</div>
+
+        <div class="loading-progress">
+          <div class="loading-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Script Fallback -->
+    <noscript>
+      <div
+        style="
+          text-align: center;
+          padding: 50px;
+          font-family: &quot;Inter&quot;, sans-serif;
+          background: #f8fafc;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+        "
+      >
+        <h1 style="color: #0c4a6e; margin-bottom: 20px">
+          ⚠️ تمكين JavaScript مطلوب
+        </h1>
+        <p
+          style="
+            color: #475569;
+            font-size: 1.125rem;
+            line-height: 1.6;
+            max-width: 600px;
+          "
+        >
+          يبدو أن JavaScript غير مفعل في متصفحك. تحتاج إلى تمكين JavaScript
+          لتشغيل متجر السلامة.
+        </p>
+        <div style="margin-top: 30px; color: #64748b">
+          <p>لتمكين JavaScript، يرجى اتباع الخطوات التالية:</p>
+          <ul
+            style="text-align: right; margin: 20px auto; display: inline-block"
+          >
+            <li>
+              في Chrome: الإعدادات → الخصوصية والأمان → إعدادات الموقع →
+              JavaScript
+            </li>
+            <li>
+              في Firefox: الخيارات → الخصوصية والأمان → الأذونات → تمكين
+              JavaScript
+            </li>
+            <li>في Safari: التفضيلات → الأمان → تمكين JavaScript</li>
+          </ul>
+        </div>
+      </div>
+    </noscript>
+
+    <!-- React App Root -->
+    <div id="root"></div>
+
+    <!-- Vite will inject the script here -->
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Performance Monitoring Script -->
+    <script>
+      window.addEventListener("load", function () {
+        document.body.classList.add("app-loaded");
+
+        setTimeout(() => {
+          const loader = document.getElementById("loading-screen");
+          if (loader) loader.remove();
+        }, 600);
+      });
+
+      // Theme detection
+      (function () {
+        const savedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)"
+        ).matches;
+        document.body.setAttribute(
+          "data-theme",
+          savedTheme || (prefersDark ? "dark" : "light")
+        );
+      })();
+    </script>
+
+    <!-- Service Worker Registration -->
+    <script>
+      // Register service worker
+      const isDevelopment =
+        window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1" ||
+        window.location.hostname === "";
+
+      if ("serviceWorker" in navigator && !isDevelopment) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker
+            .register("/sw.js")
+            .then(function (registration) {
+              console.log("SW registered: ", registration);
+            })
+            .catch(function (registrationError) {
+              console.log("SW registration failed: ", registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

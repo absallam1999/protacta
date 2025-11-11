@@ -1,0 +1,124 @@
+{
+  "name": "متجر بروتاكتا - Protacta Store",
+  "short_name": "ProtactaStore",
+  "description": "متجر إلكتروني متخصص في منتجات السلامة والحماية بجودة عالية وأسعار منافسة",
+  "lang": "ar",
+  "dir": "rtl",
+  "theme_color": "#0ea5e9",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "categories": ["shopping", "business", "safety"],
+  "iarc_rating_id": "e58bcf2d-6a7c-4c89-9c84-2beb6d924e62",
+  "related_applications": [
+    {
+      "platform": "web",
+      "url": "https://safetystore.com"
+    }
+  ],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "المنتجات الجديدة",
+      "short_name": "جديد",
+      "description": "استعرض أحدث منتجات السلامة",
+      "url": "/products?filter=new",
+      "icons": [
+        {
+          "src": "/icon-new-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "العروض الخاصة",
+      "short_name": "عروض",
+      "description": "تصفح العروض والتخفيضات",
+      "url": "/sale",
+      "icons": [
+        {
+          "src": "/icon-sale-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "سلة التسوق",
+      "short_name": "سلة",
+      "description": "اذهب إلى سلة التسوق",
+      "url": "/cart",
+      "icons": [
+        {
+          "src": "/icon-cart-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}
