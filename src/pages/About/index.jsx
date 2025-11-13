@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 import {
   PageAnimation,
   StaggerContainer,
@@ -6,13 +6,13 @@ import {
   fadeInUp,
   fadeInScale,
   AnimatedCard,
-  floatingAnimation
-} from '../../animations';
-import { 
-  Rocket, 
-  Target, 
-  Users, 
-  TrendingUp, 
+  floatingAnimation,
+} from "../../animations";
+import {
+  Rocket,
+  Target,
+  Users,
+  TrendingUp,
   Shield,
   Clock,
   CheckCircle,
@@ -24,159 +24,215 @@ import {
   ShoppingCart,
   Truck,
   Headphones,
-  Lock
-} from 'lucide-react';
+  Lock,
+  Eye,
+  ThumbsUp,
+  Package,
+  MapPin,
+} from "lucide-react";
 
 export default function AboutPage() {
   const startupStats = [
-    { 
-      label: 'عملاء نشطون', 
-      value: '2,500+', 
+    {
+      label: "عملاء نشطون",
+      value: "1,000+",
       icon: Users,
-      color: 'from-primary-500 to-primary-600',
-      description: 'انضموا إلينا منذ الإطلاق'
+      description: "انضموا إلينا منذ الإطلاق",
     },
-    { 
-      label: 'منتج متوفر', 
-      value: '150+', 
+    {
+      label: "منتج متوفر",
+      value: "250+",
       icon: Shield,
-      color: 'from-primary-500 to-primary-600',
-      description: 'من معدات السلامة المتميزة'
+      description: "من معدات السلامة المتميزة",
     },
-    { 
-      label: 'تقييم العملاء', 
-      value: '4.9/5', 
+    {
+      label: "تقييم العملاء",
+      value: "4.8/5",
       icon: Star,
-      color: 'from-primary-500 to-primary-600',
-      description: 'بناءً على آراء حقيقية'
+      description: "بناءً على آراء حقيقية",
     },
-    { 
-      label: 'استجابة سريعة', 
-      value: 'اقل من 2 دقيقة', 
+    {
+      label: "استجابة سريعة",
+      value: "اقل من 2 دقيقة",
       icon: Clock,
-      color: 'from-primary-500 to-primary-600',
-      description: 'متوسط وقت الرد'
+      description: "متوسط وقت الرد",
     },
   ];
 
   const valueProps = [
     {
       icon: Zap,
-      title: 'سرعة التأسيس',
-      description: 'منصة إلكترونية متكاملة تم تطويرها بأحدث التقنيات لتجربة تسوق سلسة',
-      highlight: 'أسبوعان فقط من الفكرة إلى التنفيذ'
+      title: "سرعة التأسيس",
+      description:
+        "منصة إلكترونية متكاملة تم تطويرها بأحدث التقنيات لتجربة تسوق سلسة",
+      highlight: "أسبوعان فقط من الفكرة إلى التنفيذ",
     },
     {
       icon: Target,
-      title: 'تخصص دقيق',
-      description: 'نركز على مجال معدات السلامة لتقديم أفضل الخبرات والحلول المتخصصة',
-      highlight: 'محترفون في السلامة فقط'
+      title: "تخصص دقيق",
+      description:
+        "نركز على مجال معدات السلامة لتقديم أفضل الخبرات والحلول المتخصصة",
+      highlight: "محترفون في السلامة فقط",
     },
     {
       icon: Globe,
-      title: 'رؤية عالمية',
-      description: 'منتجات معتمدة عالمياً مع خدمة محلية تلبي احتياجات السوق العربي',
-      highlight: 'جودة عالمية، خدمة محلية'
+      title: "رؤية عالمية",
+      description:
+        "منتجات معتمدة عالمياً مع خدمة محلية تلبي احتياجات السوق العربي",
+      highlight: "جودة عالمية، خدمة محلية",
     },
     {
       icon: TrendingUp,
-      title: 'نمو مستمر',
-      description: 'نتوسع بسرعة لنكون الوجهة الأولى لمعدات السلامة في المنطقة',
-      highlight: '300% نمو في الربع الأول'
-    }
+      title: "نمو مستمر",
+      description: "نتوسع بسرعة لنكون الوجهة الأولى لمعدات السلامة في المنطقة",
+      highlight: "300% نمو في الربع الأول",
+    },
   ];
 
   const ecommerceFeatures = [
     {
       icon: ShoppingCart,
-      title: 'تجربة تسوق سلسة',
-      description: 'واجهة مستخدم بديهية تجعل عملية التسوق سهلة وممتعة',
-      benefits: ['تصفح سهل', 'دفع آمن', 'تتبع الطلبات']
+      title: "تجربة تسوق سلسة",
+      description: "واجهة مستخدم بديهية تجعل عملية التسوق سهلة وممتعة",
+      benefits: ["تصفح سهل", "دفع آمن", "تتبع الطلبات"],
     },
     {
       icon: Truck,
-      title: 'شحن سريع وموثوق',
-      description: 'نظام شحن متكامل يضمن وصول طلباتك في الوقت المحدد',
-      benefits: ['توصيل سريع', 'تتبع مباشر', 'تغطية شاملة']
+      title: "شحن سريع وموثوق",
+      description: "نظام شحن متكامل يضمن وصول طلباتك في الوقت المحدد",
+      benefits: ["توصيل سريع", "تتبع مباشر", "تغطية شاملة"],
     },
     {
       icon: Headphones,
-      title: 'دعم عملاء استثنائي',
-      description: 'فريق دعم متاح على مدار الساعة لحل أي استفسارات أو مشاكل',
-      benefits: ['دعم 24/7', 'رد فوري', 'حلول مخصصة']
+      title: "دعم عملاء استثنائي",
+      description: "فريق دعم متاح على مدار الساعة لحل أي استفسارات أو مشاكل",
+      benefits: ["دعم 24/7", "رد فوري", "حلول مخصصة"],
     },
     {
       icon: Lock,
-      title: 'أمان وسلامة',
-      description: 'نضمن حماية بياناتك وتأمين معاملاتك بأعلى معايير الأمان',
-      benefits: ['دفع آمن', 'بيانات محمية', 'معاملات مشفرة']
-    }
+      title: "أمان وسلامة",
+      description: "نضمن حماية بياناتك وتأمين معاملاتك بأعلى معايير الأمان",
+      benefits: ["دفع آمن", "بيانات محمية", "معاملات مشفرة"],
+    },
   ];
 
   const milestones = [
     {
-      period: '2024',
-      title: 'انطلاق المتجر الإلكتروني',
-      description: 'إطلاق المنصة الإلكترونية بأول 50 منتج متميز في مجال معدات السلامة',
-      status: 'مكتمل',
-      icon: Rocket
+      period: "2024",
+      title: "انطلاق المتجر الإلكتروني",
+      description:
+        "إطلاق المنصة الإلكترونية بأول 50 منتج متميز في مجال معدات السلامة",
+      status: "مكتمل",
+      icon: Rocket,
     },
     {
-      period: 'Q2 2024',
-      title: 'توسعة المنتجات والخدمات',
-      description: 'إضافة 100 منتج جديد وتطوير نظام الشحن والتوصيل المحسن',
-      status: 'جاري التنفيذ',
-      icon: TrendingUp
+      period: "Q2 2024",
+      title: "توسعة المنتجات والخدمات",
+      description: "إضافة 100 منتج جديد وتطوير نظام الشحن والتوصيل المحسن",
+      status: "جاري التنفيذ",
+      icon: TrendingUp,
     },
     {
-      period: 'Q1 2025',
-      title: 'التوسع الإقليمي',
-      description: 'نعمل على بدء الشحن إلى دول الخليج وزيادة فريق العمل والخدمات',
-      status: 'قيد التخطيط',
-      icon: Globe
+      period: "Q1 2025",
+      title: "التوسع الإقليمي",
+      description:
+        "نعمل على بدء الشحن إلى دول الخليج وزيادة فريق العمل والخدمات",
+      status: "قيد التخطيط",
+      icon: Globe,
     },
     {
-      period: 'Q1 2026',
-      title: 'الريادة المحلية',
-      description: 'أن نكون المتجر الرائد لمعدات السلامة في مصر والشرق الأوسط',
-      status: 'هدف مستقبلي',
-      icon: Award
-    }
+      period: "Q1 2026",
+      title: "الريادة المحلية",
+      description: "أن نكون المتجر الرائد لمعدات السلامة في مصر والشرق الأوسط",
+      status: "هدف مستقبلي",
+      icon: Award,
+    },
   ];
 
   const differentiators = [
     {
       icon: CheckCircle,
-      title: 'ضمان السعر',
-      description: 'نضمن أفضل الأسعار مع مطابقة السعر لأي عرض أفضل',
-      color: 'text-success-500'
+      title: "ضمان السعر",
+      description: "نضمن أفضل الأسعار مع مطابقة السعر لأي عرض أفضل",
     },
     {
       icon: Shield,
-      title: 'شهادات الجودة',
-      description: 'جميع منتجاتنا تحمل شهادات الجودة والسلامة العالمية',
-      color: 'text-primary-500'
+      title: "شهادات الجودة",
+      description: "جميع منتجاتنا تحمل شهادات الجودة والسلامة العالمية",
     },
     {
-      icon: Rocket,
-      title: 'شحن سريع',
-      description: 'توصيل خلال 48 ساعة في القاهرة الكبرى و72 ساعة للمحافظات',
-      color: 'text-primary-900'
+      icon: Package,
+      title: "شحن سريع",
+      description: "توصيل خلال 48 ساعة في القاهرة الكبرى و72 ساعة للمحافظات",
     },
     {
       icon: Heart,
-      title: 'دعم متخصص',
-      description: 'فريق دعم فني متخصص في مجال السلامة والمعدات الوقائية',
-      color: 'text-error-500'
-    }
+      title: "دعم متخصص",
+      description: "فريق دعم فني متخصص في مجال السلامة والمعدات الوقائية",
+    },
+  ];
+
+  const teamValues = [
+    {
+      icon: Eye,
+      title: "الشفافية",
+      description:
+        "نؤمن بالشفافية الكاملة في كل معاملة ونكون صادقين مع عملائنا",
+    },
+    {
+      icon: ThumbsUp,
+      title: "الجودة",
+      description: "لا نتنازل عن الجودة في أي منتج أو خدمة نقدمها",
+    },
+    {
+      icon: Users,
+      title: "العملاء أولاً",
+      description: "رضا العملاء هو محور كل قرار نتخذه وكل خدمة نطورها",
+    },
+    {
+      icon: MapPin,
+      title: "التواجد المحلي",
+      description: "نفهم احتياجات السوق المحلي ونقدم حلولاً مخصصة له",
+    },
   ];
 
   return (
-    <PageAnimation className="min-h-screen bg-bg-primary">
-
+    <PageAnimation
+      className="min-h-screen transition-colors duration-300"
+      style={{ background: "var(--bg-primary)" }}
+    >
       {/* ==== Hero Section ==== */}
-      <section className="relative overflow-hidden py-16 md:py-24 bg-gradient-to-br from-primary-50 to-primary-100 dark:from-gray-900 dark:to-gray-800">
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]"></div>
+      <section
+        className="relative overflow-hidden py-16 md:py-24 transition-colors duration-300"
+        style={{ background: "var(--gradient-subtle)" }}
+      >
+        {/* Background Pattern */}
+        <div
+          className="absolute inset-0 transition-colors duration-300"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--border-primary) 1px, transparent 0)`,
+            backgroundSize: "32px 32px",
+            opacity: 0.03,
+          }}
+        />
+
+        {/* Animated Background Elements */}
+        <motion.div
+          className="absolute top-20 left-10 w-24 h-24 rounded-full blur-2xl transition-colors duration-300"
+          style={{ background: "var(--primary-400)", opacity: 0.1 }}
+          animate={floatingAnimation.animate}
+          transition={floatingAnimation.transition}
+        />
+        <motion.div
+          className="absolute bottom-20 right-10 w-32 h-32 rounded-full blur-3xl transition-colors duration-300"
+          style={{ background: "var(--accent-gold)", opacity: 0.08 }}
+          animate={{
+            y: [0, 30, 0],
+            scale: [1, 1.2, 1],
+            transition: { duration: 8, repeat: Infinity },
+          }}
+        />
+
         <div className="container mx-auto px-4 max-w-7xl relative z-10">
           <motion.div
             className="text-center max-w-4xl mx-auto"
@@ -185,87 +241,126 @@ export default function AboutPage() {
             animate="animate"
           >
             <motion.div
-              className="inline-flex items-center gap-2 bg-primary-100 dark:bg-primary-900/30 px-4 py-2 rounded-full mb-6 border border-primary-200 dark:border-primary-800"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 transition-colors duration-300"
+              style={{
+                background: "var(--primary-50)",
+                border: "1px solid var(--primary-200)",
+                color: "var(--primary-700)",
+              }}
               whileHover={{ scale: 1.05 }}
             >
-              <Rocket className="w-4 h-4 text-primary-600 dark:text-primary-400" />
-              <span className="text-primary-700 dark:text-primary-400 font-medium text-sm">
-                انطلقنا حديثاً - 2024
-              </span>
+              <Rocket className="w-4 h-4" />
+              <span className="font-medium text-sm">انطلقنا حديثاً - 2024</span>
             </motion.div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold text-text-primary mb-6 leading-tight">
-              مستقبل <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-primary-700">التجارة الإلكترونية</span> في مجال السلامة
+
+            <h1
+              className="text-4xl md:text-6xl font-bold mb-6 leading-tight transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
+              مستقبل{" "}
+              <span
+                style={{
+                  background: "var(--gradient-primary)",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                  color: "transparent",
+                }}
+              >
+                التجارة الإلكترونية
+              </span>{" "}
+              في مجال السلامة
             </h1>
-            <p className="text-lg md:text-xl text-text-secondary leading-relaxed mb-8 max-w-3xl mx-auto">
-              نعيد تعريف تجربة شراء معدات السلامة من خلال منصة إلكترونية شاملة تجمع بين الجودة المتميزة، الأسعار التنافسية، والخدمة الاستثنائية
+            <p
+              className="text-lg md:text-xl leading-relaxed mb-8 max-w-3xl mx-auto transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              نعيد تعريف تجربة شراء معدات السلامة من خلال منصة إلكترونية شاملة
+              تجمع بين الجودة المتميزة، الأسعار التنافسية، والخدمة الاستثنائية
             </p>
-            
+
             <motion.div
               className="flex flex-wrap gap-4 justify-center"
               variants={fadeInUp}
               transition={{ delay: 0.4 }}
             >
               <motion.button
-                className="bg-primary-500 hover:bg-primary-600 text-text-on-primary px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border border-primary-400"
+                className="px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all duration-300 border transition-colors duration-300"
+                style={{
+                  background: "var(--gradient-primary)",
+                  color: "var(--text-on-primary)",
+                  borderColor: "var(--primary-400)",
+                }}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
                 اكتشف رحلتنا
               </motion.button>
               <motion.button
-                className="bg-transparent border-2 border-primary-500 text-primary-500 dark:text-primary-400 hover:bg-primary-500 hover:text-white px-8 py-3 rounded-xl font-semibold transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
+                className="px-8 py-3 rounded-xl font-semibold transition-all duration-300 border-2 transition-colors duration-300"
+                style={{
+                  borderColor: "var(--primary-500)",
+                  color: "var(--primary-500)",
+                }}
+                whileHover={{
+                  scale: 1.05,
+                  y: -2,
+                  background: "var(--primary-500)",
+                  color: "var(--text-on-primary)",
+                }}
                 whileTap={{ scale: 0.98 }}
               >
-                تواصل مع الفريق
+                تواصل معنا
               </motion.button>
             </motion.div>
           </motion.div>
         </div>
-
-        {/* Animated background elements */}
-        <motion.div
-          className="absolute top-20 left-10 w-24 h-24 bg-primary-400/10 rounded-full blur-2xl"
-          animate={floatingAnimation.animate}
-          transition={floatingAnimation.transition}
-        />
-        <motion.div
-          className="absolute bottom-20 right-10 w-32 h-32 bg-accent-gold/10 rounded-full blur-3xl"
-          animate={{ 
-            y: [0, 30, 0],
-            scale: [1, 1.2, 1],
-            transition: { duration: 8, repeat: Infinity }
-          }}
-        />
       </section>
 
       {/* ==== Startup Stats ==== */}
-      <section className="py-16 bg-bg-secondary dark:bg-gray-800 relative">
+      <section
+        className="py-16 relative transition-colors duration-300"
+        style={{ background: "var(--bg-secondary)" }}
+      >
         <div className="container mx-auto px-4 max-w-7xl">
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {startupStats.map((stat, idx) => (
               <StaggerItem key={idx}>
                 <AnimatedCard
-                  className="bg-bg-card dark:bg-gray-700 rounded-2xl p-6 text-center border border-border-primary dark:border-gray-600 hover:shadow-xl transition-all duration-300 group backdrop-blur-sm"
+                  className="rounded-2xl p-6 text-center border transition-all duration-300 group backdrop-blur-sm transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-card)",
+                    borderColor: "var(--border-primary)",
+                  }}
                   whileHover={true}
                 >
                   <motion.div
-                    className={`w-14 h-14 mx-auto mb-4 bg-gradient-to-br ${stat.color} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg`}
+                    className="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg transition-colors duration-300"
+                    style={{ background: "var(--gradient-primary)" }}
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.6 }}
                   >
                     <stat.icon className="w-7 h-7 text-white" />
                   </motion.div>
                   <motion.p
-                    className="text-2xl md:text-3xl font-bold text-text-primary mb-2"
+                    className="text-2xl md:text-3xl font-bold mb-2 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
                     whileInView={{ scale: [0.8, 1.1, 1] }}
                     transition={{ duration: 0.6, delay: idx * 0.1 }}
                   >
                     {stat.value}
                   </motion.p>
-                  <p className="text-text-primary font-semibold mb-1">{stat.label}</p>
-                  <p className="text-text-tertiary text-sm">{stat.description}</p>
+                  <p
+                    className="font-semibold mb-1 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {stat.label}
+                  </p>
+                  <p
+                    className="text-sm transition-colors duration-300"
+                    style={{ color: "var(--text-tertiary)" }}
+                  >
+                    {stat.description}
+                  </p>
                 </AnimatedCard>
               </StaggerItem>
             ))}
@@ -274,7 +369,10 @@ export default function AboutPage() {
       </section>
 
       {/* ==== Our Story ==== */}
-      <section className="py-20 bg-bg-primary dark:bg-gray-900">
+      <section
+        className="py-20 transition-colors duration-300"
+        style={{ background: "var(--bg-primary)" }}
+      >
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -283,15 +381,28 @@ export default function AboutPage() {
               whileInView="animate"
               viewport={{ once: true }}
             >
-              <div className="bg-gradient-to-br from-primary-500 to-primary-700 rounded-3xl p-8 text-white shadow-2xl">
-                <h2 className="text-3xl md:text-4xl font-bold mb-6">قصتنا تبدأ بفكرة بسيطة</h2>
+              <div
+                className="rounded-3xl p-8 text-white shadow-2xl transition-colors duration-300"
+                style={{ background: "var(--gradient-luxury)" }}
+              >
+                <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                  قصتنا تبدأ بفكرة بسيطة
+                </h2>
                 <p className="text-lg leading-relaxed opacity-90 mb-6">
-                  لاحظنا فجوة في السوق بين جودة معدات السلامة العالمية وسهولة الوصول إليها محلياً. 
-                  قررنا بناء جسر يربط بين العالمين.
+                  لاحظنا فجوة في السوق بين جودة معدات السلامة العالمية وسهولة
+                  الوصول إليها محلياً. قررنا بناء جسر يربط بين العالمين.
                 </p>
                 <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 bg-accent-gold rounded-full animate-pulse"></div>
-                  <p className="text-accent-gold font-semibold">من الفكرة إلى التنفيذ في 60 يوماً</p>
+                  <div
+                    className="w-2 h-2 rounded-full animate-pulse transition-colors duration-300"
+                    style={{ background: "var(--accent-gold)" }}
+                  ></div>
+                  <p
+                    className="font-semibold transition-colors duration-300"
+                    style={{ color: "var(--accent-gold)" }}
+                  >
+                    من الفكرة إلى التنفيذ في 60 يوماً
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -303,21 +414,52 @@ export default function AboutPage() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <h3 className="text-2xl md:text-3xl font-bold text-text-primary mb-6">لماذا نختلف؟</h3>
+              <h3
+                className="text-2xl md:text-3xl font-bold mb-6 transition-colors duration-300"
+                style={{ color: "var(--text-primary)" }}
+              >
+                لماذا نختلف؟
+              </h3>
               <div className="space-y-4">
                 {valueProps.map((prop, idx) => (
                   <motion.div
                     key={idx}
-                    className="flex items-start gap-4 p-4 rounded-xl bg-bg-secondary dark:bg-gray-800 border border-border-primary dark:border-gray-700 hover:border-primary-300 transition-all duration-300"
+                    className="flex items-start gap-4 p-4 rounded-xl border transition-all duration-300 transition-colors duration-300"
+                    style={{
+                      background: "var(--bg-secondary)",
+                      borderColor: "var(--border-primary)",
+                    }}
                     whileHover={{ x: 8, scale: 1.02 }}
                   >
-                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <prop.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-300"
+                      style={{ background: "var(--primary-100)" }}
+                    >
+                      <prop.icon
+                        className="w-6 h-6 transition-colors duration-300"
+                        style={{ color: "var(--primary-600)" }}
+                      />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-text-primary mb-2">{prop.title}</h4>
-                      <p className="text-text-secondary text-sm mb-2">{prop.description}</p>
-                      <span className="text-primary-600 dark:text-primary-400 text-xs font-medium bg-primary-50 dark:bg-primary-900/20 px-2 py-1 rounded">
+                      <h4
+                        className="font-semibold mb-2 transition-colors duration-300"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {prop.title}
+                      </h4>
+                      <p
+                        className="text-sm mb-2 transition-colors duration-300"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {prop.description}
+                      </p>
+                      <span
+                        className="text-xs font-medium px-2 py-1 rounded transition-colors duration-300"
+                        style={{
+                          background: "var(--primary-50)",
+                          color: "var(--primary-600)",
+                        }}
+                      >
                         {prop.highlight}
                       </span>
                     </div>
@@ -330,7 +472,10 @@ export default function AboutPage() {
       </section>
 
       {/* ==== E-commerce Features ==== */}
-      <section className="py-20 bg-bg-secondary dark:bg-gray-800">
+      <section
+        className="py-20 transition-colors duration-300"
+        style={{ background: "var(--bg-secondary)" }}
+      >
         <div className="container mx-auto px-4 max-w-7xl">
           <motion.div
             className="text-center mb-16"
@@ -339,10 +484,16 @@ export default function AboutPage() {
             whileInView="animate"
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-4 transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
               تجربة تسوق استثنائية
             </h2>
-            <p className="text-text-secondary text-lg max-w-3xl mx-auto">
+            <p
+              className="text-lg max-w-3xl mx-auto transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
+            >
               نقدم كل ما تحتاجه لتجربة تسوق سلسة وآمنة وممتعة
             </p>
           </motion.div>
@@ -351,26 +502,45 @@ export default function AboutPage() {
             {ecommerceFeatures.map((feature, idx) => (
               <StaggerItem key={idx}>
                 <AnimatedCard
-                  className="bg-bg-card dark:bg-gray-700 rounded-2xl p-6 border border-border-primary dark:border-gray-600 hover:shadow-2xl transition-all duration-300 h-full group"
+                  className="rounded-2xl p-6 border transition-all duration-300 h-full group transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-card)",
+                    borderColor: "var(--border-primary)",
+                  }}
                   whileHover={true}
                 >
                   <motion.div
-                    className="w-14 h-14 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg"
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 shadow-lg transition-colors duration-300"
+                    style={{ background: "var(--gradient-primary)" }}
                     whileHover={{ rotate: 15 }}
                   >
                     <feature.icon className="w-7 h-7 text-white" />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-text-primary mb-3">
+                  <h3
+                    className="text-xl font-bold mb-3 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
+                  >
                     {feature.title}
                   </h3>
-                  <p className="text-text-secondary mb-4 leading-relaxed">
+                  <p
+                    className="mb-4 leading-relaxed transition-colors duration-300"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
                     {feature.description}
                   </p>
                   <div className="space-y-2">
                     {feature.benefits.map((benefit, benefitIdx) => (
                       <div key={benefitIdx} className="flex items-center gap-2">
-                        <CheckCircle className="w-4 h-4 text-success-500" />
-                        <span className="text-text-tertiary text-sm">{benefit}</span>
+                        <CheckCircle
+                          className="w-4 h-4 transition-colors duration-300"
+                          style={{ color: "var(--success-500)" }}
+                        />
+                        <span
+                          className="text-sm transition-colors duration-300"
+                          style={{ color: "var(--text-tertiary)" }}
+                        >
+                          {benefit}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -381,8 +551,79 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ==== Our Values ==== */}
+      <section
+        className="py-20 transition-colors duration-300"
+        style={{ background: "var(--bg-primary)" }}
+      >
+        <div className="container mx-auto px-4 max-w-7xl">
+          <motion.div
+            className="text-center mb-16"
+            variants={fadeInUp}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-4 transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
+              قيمنا الأساسية
+            </h2>
+            <p
+              className="text-lg max-w-3xl mx-auto transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              المبادئ التي توجه كل قرار نتخذه وكل خدمة نقدمها
+            </p>
+          </motion.div>
+
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {teamValues.map((value, idx) => (
+              <StaggerItem key={idx}>
+                <motion.div
+                  className="rounded-2xl p-6 text-center border transition-all duration-300 h-full group transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-card)",
+                    borderColor: "var(--border-primary)",
+                  }}
+                  whileHover={{ y: -8, scale: 1.03 }}
+                >
+                  <motion.div
+                    className="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center transition-colors duration-300"
+                    style={{ background: "var(--primary-100)" }}
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                  >
+                    <value.icon
+                      className="w-7 h-7 transition-colors duration-300"
+                      style={{ color: "var(--primary-600)" }}
+                    />
+                  </motion.div>
+                  <h3
+                    className="text-xl font-bold mb-3 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {value.title}
+                  </h3>
+                  <p
+                    className="text-sm leading-relaxed transition-colors duration-300"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {value.description}
+                  </p>
+                </motion.div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </div>
+      </section>
+
       {/* ==== Growth Timeline ==== */}
-      <section className="py-20 bg-bg-primary dark:bg-gray-900">
+      <section
+        className="py-20 transition-colors duration-300"
+        style={{ background: "var(--bg-primary)" }}
+      >
         <div className="container mx-auto px-4 max-w-6xl">
           <motion.div
             className="text-center mb-16"
@@ -391,51 +632,103 @@ export default function AboutPage() {
             whileInView="animate"
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-4 transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
               رحلة النمو
             </h2>
-            <p className="text-text-secondary text-lg">
+            <p
+              className="text-lg transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
+            >
               من الانطلاق إلى الريادة... خطوة بخطوة
             </p>
           </motion.div>
 
           <div className="relative">
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary-400 to-primary-600"></div>
-            
+            <div
+              className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full transition-colors duration-300"
+              style={{ background: "var(--gradient-primary)" }}
+            ></div>
+
             <StaggerContainer className="space-y-12">
               {milestones.map((milestone, idx) => (
                 <StaggerItem key={idx}>
                   <motion.div
-                    className={`flex items-center gap-8 ${idx % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
+                    className={`flex items-center gap-8 ${idx % 2 === 0 ? "flex-row" : "flex-row-reverse"}`}
                     whileHover={{ scale: 1.02 }}
                   >
                     <div className="flex-1">
-                      <div className={`bg-bg-card dark:bg-gray-700 rounded-2xl p-6 shadow-lg border border-border-primary dark:border-gray-600 ${idx % 2 === 0 ? 'text-left' : 'text-right'}`}>
+                      <div
+                        className={`rounded-2xl p-6 shadow-lg border transition-colors duration-300 ${idx % 2 === 0 ? "text-left" : "text-right"}`}
+                        style={{
+                          background: "var(--bg-card)",
+                          borderColor: "var(--border-primary)",
+                        }}
+                      >
                         <div className="flex items-center gap-3 mb-3">
-                          <div className="text-primary-600 dark:text-primary-400 text-sm font-semibold bg-primary-50 dark:bg-primary-900/20 px-3 py-1 rounded-full">
+                          <div
+                            className="text-sm font-semibold px-3 py-1 rounded-full transition-colors duration-300"
+                            style={{
+                              background: "var(--primary-50)",
+                              color: "var(--primary-600)",
+                            }}
+                          >
                             {milestone.period}
                           </div>
-                          <div className={`text-xs font-medium px-2 py-1 rounded-full ${
-                            milestone.status === 'مكتمل' ? 'bg-success-100 text-success-700 dark:bg-success-900/30 dark:text-success-400' :
-                            milestone.status === 'جاري التنفيذ' ? 'bg-warning-100 text-warning-700 dark:bg-warning-900/30 dark:text-warning-400' :
-                            'bg-secondary-100 text-secondary-700 dark:bg-secondary-900/30 dark:text-secondary-400'
-                          }`}>
+                          <div
+                            className={`text-xs font-medium px-2 py-1 rounded-full transition-colors duration-300 ${
+                              milestone.status === "مكتمل"
+                                ? ""
+                                : milestone.status === "جاري التنفيذ"
+                                  ? ""
+                                  : ""
+                            }`}
+                            style={{
+                              background:
+                                milestone.status === "مكتمل"
+                                  ? "var(--success-100)"
+                                  : milestone.status === "جاري التنفيذ"
+                                    ? "var(--warning-100)"
+                                    : "var(--secondary-100)",
+                              color:
+                                milestone.status === "مكتمل"
+                                  ? "var(--success-700)"
+                                  : milestone.status === "جاري التنفيذ"
+                                    ? "var(--warning-700)"
+                                    : "var(--secondary-700)",
+                            }}
+                          >
                             {milestone.status}
                           </div>
                         </div>
                         <div className="flex items-center gap-3 mb-3">
-                          <milestone.icon className="w-5 h-5 text-primary-500" />
-                          <h3 className="text-xl font-bold text-text-primary">
+                          <milestone.icon
+                            className="w-5 h-5 transition-colors duration-300"
+                            style={{ color: "var(--primary-500)" }}
+                          />
+                          <h3
+                            className="text-xl font-bold transition-colors duration-300"
+                            style={{ color: "var(--text-primary)" }}
+                          >
                             {milestone.title}
                           </h3>
                         </div>
-                        <p className="text-text-secondary leading-relaxed">
+                        <p
+                          className="leading-relaxed transition-colors duration-300"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
                           {milestone.description}
                         </p>
                       </div>
                     </div>
                     <motion.div
-                      className="w-4 h-4 bg-primary-500 rounded-full border-2 border-white dark:border-gray-800 shadow-lg z-10"
+                      className="w-4 h-4 rounded-full border-2 shadow-lg z-10 transition-colors duration-300"
+                      style={{
+                        background: "var(--primary-500)",
+                        borderColor: "var(--bg-primary)",
+                      }}
                       whileHover={{ scale: 1.5 }}
                     />
                     <div className="flex-1"></div>
@@ -448,7 +741,10 @@ export default function AboutPage() {
       </section>
 
       {/* ==== Why Choose Us ==== */}
-      <section className="py-20 bg-gradient-to-br from-primary-600 to-primary-800 text-white">
+      <section
+        className="py-20 text-white transition-colors duration-300"
+        style={{ background: "var(--gradient-luxury)" }}
+      >
         <div className="container mx-auto px-4 max-w-7xl">
           <motion.div
             className="text-center mb-16"
@@ -460,7 +756,7 @@ export default function AboutPage() {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               لماذا نكون اختيارك الأول؟
             </h2>
-            <p className="text-text-on-primary/90 text-lg max-w-3xl mx-auto">
+            <p className="text-lg max-w-3xl mx-auto opacity-90">
               نقدم قيمة حقيقية تتجاوز مجرد بيع المنتجات
             </p>
           </motion.div>
@@ -469,18 +765,29 @@ export default function AboutPage() {
             {differentiators.map((diff, idx) => (
               <StaggerItem key={idx}>
                 <motion.div
-                  className="bg-bg-glass backdrop-blur-sm rounded-2xl p-6 text-center border border-border-glass hover:bg-white/20 transition-all duration-300 h-full"
+                  className="rounded-2xl p-6 text-center border transition-all duration-300 h-full transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-glass)",
+                    borderColor: "var(--border-glass)",
+                  }}
                   whileHover={{ y: -8, scale: 1.03 }}
                 >
                   <motion.div
-                    className="w-14 h-14 mx-auto mb-4 bg-white/20 rounded-2xl flex items-center justify-center"
+                    className="w-14 h-14 mx-auto mb-4 rounded-2xl flex items-center justify-center transition-colors duration-300"
+                    style={{ background: "rgba(255, 255, 255, 0.2)" }}
                     whileHover={{ rotate: 360 }}
                     transition={{ duration: 0.6 }}
                   >
-                    <diff.icon className={`w-7 h-7 ${diff.color}`} />
+                    <diff.icon
+                      className="w-7 h-7"
+                      style={{ color: "var(--primary-800)" }}
+                      whileHover={{ color: "var(--primary-500)" }}
+                    />
                   </motion.div>
-                  <h3 className="text-xl font-bold text-text-on-primary mb-3">{diff.title}</h3>
-                  <p className="text-text-on-primary/80 text-sm leading-relaxed">{diff.description}</p>
+                  <h3 className="text-xl font-bold mb-3">{diff.title}</h3>
+                  <p className="text-sm leading-relaxed opacity-80">
+                    {diff.description}
+                  </p>
                 </motion.div>
               </StaggerItem>
             ))}
@@ -489,7 +796,10 @@ export default function AboutPage() {
       </section>
 
       {/* ==== CTA Section ==== */}
-      <section className="py-20 bg-bg-primary dark:bg-gray-900">
+      <section
+        className="py-20 transition-colors duration-300"
+        style={{ background: "var(--bg-primary)" }}
+      >
         <div className="container mx-auto px-4 max-w-4xl text-center">
           <motion.div
             variants={fadeInUp}
@@ -497,16 +807,27 @@ export default function AboutPage() {
             whileInView="animate"
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-6">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-6 transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
               انضم إلى رحلة النجاح
             </h2>
-            <p className="text-text-secondary text-lg mb-10 max-w-2xl mx-auto">
+            <p
+              className="text-lg mb-10 max-w-2xl mx-auto transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
+            >
               كن جزءاً من قصة نجاحنا واختر شريكاً يهتم بسلامتك كما تهتم أنت
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <motion.a
                 href="/products"
-                className="inline-flex items-center justify-center gap-3 bg-primary-500 hover:bg-primary-600 text-text-on-primary font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-primary-400"
+                className="inline-flex items-center justify-center gap-3 font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border transition-colors duration-300"
+                style={{
+                  background: "var(--gradient-primary)",
+                  color: "var(--text-on-primary)",
+                  borderColor: "var(--primary-400)",
+                }}
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -515,8 +836,17 @@ export default function AboutPage() {
               </motion.a>
               <motion.a
                 href="/contact"
-                className="inline-flex items-center justify-center gap-3 bg-transparent border-2 border-primary-500 text-primary-500 dark:text-primary-400 hover:bg-primary-500 hover:text-white font-semibold py-3 px-8 rounded-xl transition-all duration-300"
-                whileHover={{ scale: 1.05, y: -2 }}
+                className="inline-flex items-center justify-center gap-3 font-semibold py-3 px-8 rounded-xl transition-all duration-300 border-2 transition-colors duration-300"
+                style={{
+                  borderColor: "var(--primary-500)",
+                  color: "var(--primary-500)",
+                }}
+                whileHover={{
+                  scale: 1.05,
+                  y: -2,
+                  background: "var(--primary-500)",
+                  color: "var(--text-on-primary)",
+                }}
                 whileTap={{ scale: 0.98 }}
               >
                 <Users className="w-5 h-5" />

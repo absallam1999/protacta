@@ -1,9 +1,9 @@
-import { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { Button } from '../../components/ui/button';
-import { Card } from '../../components/ui/card';
-import { Badge } from '../../components/ui/badge';
+import React, { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Button } from "../../components/ui/button";
+import { Card } from "../../components/ui/card";
+import { Badge } from "../../components/ui/badge";
 import {
   ArrowLeft,
   Shield,
@@ -13,716 +13,1339 @@ import {
   Zap,
   Star,
   Clock,
-  Truck,
   Users,
   Award,
-  Search,
-  Filter,
   ShoppingCart,
-  Heart,
-  Eye,
   Phone,
   Mail,
   MapPin,
-  ChevronLeft,
-  ChevronRight,
-  CheckCircle,
   Sparkles,
   ShieldCheck,
   Flame,
-  AlertTriangle,
-  UserCheck,
-} from 'lucide-react';
-
-// Animation variants
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: 'easeOut',
-    },
-  },
-};
-
-const cardHoverVariants = {
-  hover: {
-    y: -8,
-    transition: {
-      duration: 0.3,
-      ease: 'easeOut',
-    },
-  },
-};
-
-// Reduced Motion Hook
-const useReducedMotion = () => {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mediaQuery.matches);
-    const handler = (e) => setPrefersReducedMotion(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
-  }, []);
-  return prefersReducedMotion;
-};
-
-// Animation Variants
-const createVariants = (prefersReducedMotion) => ({
-  fadeInUp: {
-    initial: { opacity: 0, y: prefersReducedMotion ? 0 : 20 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, ease: 'easeOut' },
-  },
-  fadeIn: {
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    transition: { duration: 0.8 },
-  },
-  scaleIn: {
-    initial: { opacity: 0, scale: prefersReducedMotion ? 1 : 0.95 },
-    animate: { opacity: 1, scale: 1 },
-    transition: { duration: 0.7 },
-  },
-  staggerContainer: {
-    animate: { transition: { staggerChildren: 0.12 } },
-  },
-});
+  Grid,
+  List,
+  Check,
+  TrendingUp,
+  Building,
+  Factory,
+  Construction,
+} from "lucide-react";
 
 // Section Container
-const SectionContainer = ({ children, className = '' }) => (
+const SectionContainer = ({ children, className = "" }) => (
   <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${className}`}>
     {children}
   </div>
 );
 
-// Enhanced Floating Icons Component
-const FloatingIcons = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    {[
-      { Icon: Shield, delay: 0, x: '10%', y: '20%', size: 32, color: 'text-primary-400/20' },
-      { Icon: HardHat, delay: 1.2, x: '85%', y: '30%', size: 28, color: 'text-accent-emerald/20' },
-      { Icon: Headphones, delay: 2.4, x: '15%', y: '70%', size: 24, color: 'text-accent-sapphire/20' },
-      { Icon: Glasses, delay: 0.8, x: '75%', y: '60%', size: 30, color: 'text-accent-gold/20' },
-      { Icon: Flame, delay: 1.8, x: '50%', y: '40%', size: 26, color: 'text-primary-300/20' },
-      { Icon: ShieldCheck, delay: 3.2, x: '25%', y: '50%', size: 34, color: 'text-accent-emerald/20' },
-    ].map((icon, i) => (
-      <motion.div
-        key={i}
-        className={`absolute ${icon.color} dark:opacity-10`}
-        initial={{ 
-          x: icon.x, 
-          y: '-100px', 
-          rotate: 0,
-        }}
-        animate={{
-          y: '120vh',
-          x: icon.x,
-          rotate: 360,
-        }}
-        transition={{
-          duration: 20 + i * 2,
-          repeat: Infinity,
-          delay: icon.delay,
-          ease: 'linear',
-        }}
-        style={{ 
-          filter: 'blur(0.5px)',
-        }}
-      >
-        <icon.Icon size={icon.size} />
-      </motion.div>
-    ))}
-  </div>
-);
-
-// Categories Slider for Hero Section
-const HeroCategoriesSlider = () => {
-  const categories = [
-    {
-      id: 'head-protection',
-      name: 'خوذات الأمان',
-      description: 'خوذات واقية بمواصفات عالمية',
-      icon: HardHat,
-      color: 'from-blue-500 to-blue-600',
-      products: '24 منتج',
-      link: '/categories/head-protection'
-    },
-    {
-      id: 'eye-protection',
-      name: 'نظارات الوقاية',
-      description: 'حماية من الشظايا والمواد الكيميائية',
-      icon: Glasses,
-      color: 'from-emerald-500 to-emerald-600',
-      products: '18 منتج',
-      link: '/categories/eye-protection'
-    },
-    {
-      id: 'respiratory',
-      name: 'أقنعة التنفس',
-      description: 'حماية من الغبار والأبخرة',
-      icon: Shield,
-      color: 'from-orange-500 to-orange-600',
-      products: '32 منتج',
-      link: '/categories/respiratory-protection'
-    },
-    {
-      id: 'hand-protection',
-      name: 'قفازات واقية',
-      description: 'حماية من المواد الكيميائية',
-      icon: ShieldCheck,
-      color: 'from-red-500 to-red-600',
-      products: '28 منتج',
-      link: '/categories/hand-protection'
-    },
+// Hero Section
+const HeroSection = () => {
+  const stats = [
+    { number: "1000+", label: "عميل واثق", icon: Users },
+    { number: "5+", label: "سنة خبرة", icon: Award },
+    { number: "98%", label: "رضا العملاء", icon: Star },
+    { number: "24/7", label: "دعم فني", icon: Clock },
   ];
 
-  const [currentSlide, setCurrentSlide] = useState(0);
+  // Mouse move effect for background
+  const handleMouseMove = (e) => {
+    const { currentTarget: target } = e;
+    const rect = target.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % categories.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Get the current category and its icon component
-  const currentCategory = categories[currentSlide];
-  const IconComponent = currentCategory.icon;
+    target.style.setProperty("--mouse-x", `${x}px`);
+    target.style.setProperty("--mouse-y", `${y}px`);
+  };
 
   return (
-    <div className="relative bg-bg-card rounded-3xl p-8 backdrop-blur-sm border border-border-primary shadow-2xl">
-      <div className="text-center mb-8">
-        <h3 className="text-2xl font-bold text-text-primary mb-2">الفئات الأكثر طلباً</h3>
-        <p className="text-text-tertiary">اكتشف أفضل منتجات السلامة</p>
+    <section
+      className="relative min-h-screen flex items-center justify-center overflow-hidden transition-colors duration-300"
+      style={{ background: "var(--bg-primary)" }}
+      onMouseMove={handleMouseMove}
+    >
+      {/* Minimal Modern Grid */}
+      <div className="absolute inset-0 transition-colors duration-300">
+        {/* Subtle Dot Grid */}
+        <div
+          className="absolute inset-0 transition-colors duration-300"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--border-primary) 1px, transparent 0)`,
+            backgroundSize: "50px 50px",
+            opacity: 0.015,
+          }}
+        />
+
+        {/* Animated Safety Lines */}
+        <motion.div
+          className="absolute inset-0 transition-colors duration-300"
+          style={{
+            backgroundImage: `
+        linear-gradient(90deg, transparent 49%, var(--primary-300) 50%, transparent 51%)
+      `,
+            backgroundSize: "100px 100px",
+            opacity: 0.008,
+          }}
+          animate={{
+            backgroundPosition: ["0px 0px", "100px 100px"],
+          }}
+          transition={{
+            duration: 30,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+
+        {/* Floating Protection Icons */}
+        <div className="absolute inset-0">
+          {[...Array(8)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute opacity-[0.01] transition-colors duration-300"
+              style={{
+                left: `${15 + ((i * 12) % 75)}%`,
+                top: `${20 + ((i * 10) % 70)}%`,
+                color: "var(--primary-400)",
+              }}
+              animate={{
+                y: [0, -20, 0],
+                rotate: [0, 180, 360],
+              }}
+              transition={{
+                duration: 20 + i * 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <Shield className="w-8 h-8" />
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      <div className="relative h-64">
-        <AnimatePresence mode="wait">
+      {/* Interactive Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* Mouse-reactive Gradient Orbs */}
+        <motion.div
+          className="absolute -top-20 -left-20 w-80 h-80 rounded-full blur-3xl transition-colors duration-300"
+          style={{ background: "var(--primary-400)", opacity: 0.1 }}
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.6, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute -bottom-20 -right-20 w-96 h-96 rounded-full blur-3xl transition-colors duration-300"
+          style={{ background: "var(--accent-gold)", opacity: 0.08 }}
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.2, 0.5, 0.2],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        />
+
+        {/* Mouse-reactive Safety Icons */}
+        <div className="absolute inset-0">
+          {[...Array(8)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute opacity-5 transition-colors duration-300"
+              style={{
+                left: `${10 + i * 12}%`,
+                top: `${20 + (i % 3) * 25}%`,
+                color: "var(--primary-500)",
+              }}
+              animate={{
+                y: [0, -20, 0],
+                opacity: [0.03, 0.08, 0.03],
+              }}
+              transition={{
+                duration: 4 + i,
+                repeat: Infinity,
+                delay: i * 0.5,
+              }}
+            >
+              <Shield className="w-8 h-8" />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Floating Particles */}
+        <FloatingParticles />
+      </div>
+
+      <SectionContainer className="py-16 lg:py-24 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+          {/* Content Section */}
           <motion.div
-            key={currentSlide}
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -50 }}
-            transition={{ duration: 0.5 }}
-            className="absolute inset-0"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-8 relative group/content"
           >
-            <Card className="h-full p-6 border border-border-primary bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900">
-              <div className="flex flex-col items-center text-center h-full justify-center">
-                <div className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${currentCategory.color} p-4 flex items-center justify-center mb-4 shadow-lg`}>
-                  <IconComponent className="w-10 h-10 text-white" />
-                </div>
-                <h4 className="text-xl font-bold text-text-primary mb-2">
-                  {currentCategory.name}
-                </h4>
-                <p className="text-text-tertiary mb-3 text-sm">
-                  {currentCategory.description}
-                </p>
-                <div className="text-sm text-text-muted mb-4">
-                  {currentCategory.products}
-                </div>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className="border-border-primary text-text-primary hover:bg-primary-50 dark:hover:bg-primary-900/20"
-                >
-                  <Link to={currentCategory.link} className="flex items-center gap-2">
-                    <span>استكشف</span>
-                    <ArrowLeft className="w-4 h-4" />
-                  </Link>
-                </Button>
-              </div>
-            </Card>
-          </motion.div>
-        </AnimatePresence>
-      </div>
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="relative"
+            >
+              <motion.div
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 transition-all duration-300 font-medium backdrop-blur-sm border"
+                style={{
+                  background: "var(--primary-50)",
+                  borderColor: "var(--primary-200)",
+                  color: "var(--primary-700)",
+                }}
+                whileHover={{
+                  scale: 1.05,
+                  background: "var(--primary-100)",
+                }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <Zap className="w-4 h-4" />
+                <span>السلامة أولاً</span>
+              </motion.div>
+            </motion.div>
 
-      {/* Slide Indicators */}
-      <div className="flex justify-center gap-2 mt-6">
-        {categories.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentSlide(index)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              index === currentSlide ? 'bg-primary-500 w-6' : 'bg-border-primary'
-            }`}
+            {/* Headline */}
+            <motion.div className="space-y-4 relative">
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight transition-colors duration-300"
+                style={{ color: "var(--text-primary)" }}
+              >
+                <motion.span
+                  className="block hover:text-primary-600 transition-colors duration-300 cursor-default"
+                  whileHover={{ x: 10 }}
+                >
+                  حماية
+                  <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary-500 group-hover/word:w-full transition-all duration-500"></span>
+                </motion.span>
+                <motion.span
+                  className="block text-transparent bg-clip-text transition-all duration-500 cursor-default"
+                  style={{
+                    color: "var(--primary-700)",
+                  }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  استثنائية
+                </motion.span>
+                <motion.span
+                  className="block hover:text-primary-600 transition-colors duration-300 cursor-default"
+                  whileHover={{ x: -10 }}
+                >
+                  لبيئات العمل
+                  <span className="absolute bottom-0 right-0 w-0 h-0.5 bg-primary-500 group-hover/word:w-full transition-all duration-500"></span>
+                </motion.span>
+              </motion.h1>
+
+              {/* Animated Underline */}
+              <motion.div
+                className="h-1 rounded-full opacity-50"
+                style={{ background: "var(--gradient-primary)" }}
+                initial={{ width: 0 }}
+                animate={{ width: "200px" }}
+                transition={{ delay: 0.8, duration: 1 }}
+              />
+            </motion.div>
+
+            {/* Description with Enhanced Hover */}
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="text-lg sm:text-xl max-w-xl leading-relaxed font-light transition-colors duration-300 group/desc cursor-default"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              <span className="group-hover/desc:text-primary-600 transition-colors duration-300">
+                بروتاكـتا توفر أحدث حلول السلامة الشخصية بجودة عالمية
+              </span>{" "}
+              <span className="group-hover/desc:text-gray-700 dark:group-hover/desc:text-gray-300 transition-colors duration-300">
+                لحماية العاملين في مختلف المجالات الصناعية والإنشائية
+              </span>
+            </motion.p>
+
+            {/* Stats */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="grid grid-cols-2 gap-4 relative"
+            >
+              {/* Stats Background Glow */}
+              <div
+                className="absolute -inset-4 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ background: "var(--gradient-subtle)" }}
+              />
+
+              {stats.map((stat, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.6 + i * 0.1 }}
+                  className="rounded-2xl p-4 backdrop-blur-sm border transition-all duration-300 group/stat cursor-pointer transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-card)",
+                    borderColor: "var(--border-primary)",
+                  }}
+                  whileHover={{
+                    scale: 1.05,
+                    y: -5,
+                    borderColor: "var(--primary-300)",
+                  }}
+                >
+                  <div className="text-center space-y-2">
+                    <motion.div
+                      className="w-10 h-10 mx-auto rounded-xl flex items-center justify-center transition-colors duration-300 relative overflow-hidden"
+                      style={{
+                        background: "var(--primary-100)",
+                      }}
+                      whileHover={{
+                        rotate: 360,
+                        background: "var(--primary-200)",
+                      }}
+                      transition={{ duration: 0.6 }}
+                    >
+                      <stat.icon
+                        className="w-5 h-5 transition-colors duration-300"
+                        style={{ color: "var(--primary-600)" }}
+                      />
+                    </motion.div>
+                    <motion.div
+                      className="text-xl font-bold drop-shadow-sm transition-colors duration-300"
+                      style={{ color: "var(--text-primary)" }}
+                      whileHover={{ scale: 1.1 }}
+                    >
+                      {stat.number}
+                    </motion.div>
+                    <div
+                      className="text-sm font-medium transition-colors duration-300"
+                      style={{ color: "var(--text-tertiary)" }}
+                    >
+                      {stat.label}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="flex flex-col sm:flex-row gap-4 pt-4 relative"
+            >
+              {/* Buttons Container Glow */}
+              <div
+                className="absolute -inset-4 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ background: "var(--gradient-subtle)" }}
+              />
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              >
+                <motion.button
+                  className="group relative overflow-hidden font-semibold px-8 py-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border-0 transition-colors duration-300 flex items-center gap-3"
+                  style={{
+                    background: "var(--gradient-primary)",
+                    color: "var(--text-on-primary)",
+                  }}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <span>تسوق الآن</span>
+                  <motion.div
+                    whileHover={{ x: -5 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                  >
+                    <ArrowLeft className="w-5 h-5" />
+                  </motion.div>
+
+                  {/* Button Shine Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                </motion.button>
+              </motion.div>
+
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                transition={{ type: "spring", stiffness: 400, damping: 10 }}
+              >
+                <motion.button
+                  className="group relative overflow-hidden font-semibold px-8 py-6 rounded-2xl transition-all duration-300 border-2 backdrop-blur-sm transition-colors duration-300 flex items-center gap-2"
+                  style={{
+                    borderColor: "var(--primary-500)",
+                    color: "var(--primary-500)",
+                  }}
+                  whileHover={{
+                    y: -2,
+                    background: "var(--primary-500)",
+                    color: "var(--text-on-primary)",
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <span>استكشاف الفئات</span>
+                  <motion.div
+                    whileHover={{ x: -5 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </motion.div>
+
+                  {/* Button Shine Effect */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-500/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                </motion.button>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Hero Visuals */}
+          <motion.div
+            initial={{ opacity: 0, x: 60 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4 }}
+            className="grid grid-cols-2 gap-6 relative group/visual"
+          >
+            {/* Background Glow for Visual Section */}
+            <div
+              className="absolute -inset-8 rounded-3xl blur-xl opacity-0 group-hover/visual:opacity-100 transition-opacity duration-500 pointer-events-none"
+              style={{ background: "var(--gradient-subtle)" }}
+            />
+
+            {[
+              {
+                icon: HardHat,
+                label: "خوذات الأمان",
+                description: "حماية متكاملة للرأس",
+              },
+              {
+                icon: Glasses,
+                label: "نظارات الوقاية",
+                description: "رؤية آمنة وواضحة",
+              },
+              {
+                icon: Shield,
+                label: "أقنعة التنفس",
+                description: "تنفس نظيف وآمن",
+              },
+              {
+                icon: ShieldCheck,
+                label: "قفازات واقية",
+                description: "حماية كاملة لليدين",
+              },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5 + i * 0.1 }}
+                className="group relative"
+              >
+                {/* Card Glow Effect */}
+                <div
+                  className="absolute -inset-2 rounded-3xl opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500 pointer-events-none"
+                  style={{ background: "var(--gradient-primary)" }}
+                />
+
+                <motion.div
+                  className="relative rounded-2xl p-6 backdrop-blur-sm border text-center transition-all duration-500 cursor-pointer transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-card)",
+                    borderColor: "var(--border-primary)",
+                  }}
+                  whileHover={{
+                    y: -8,
+                    scale: 1.05,
+                    borderColor: "var(--primary-300)",
+                  }}
+                >
+                  {/* Animated Icon Container */}
+                  <motion.div
+                    className="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 shadow-lg relative overflow-hidden transition-colors duration-300"
+                    style={{ background: "var(--gradient-primary)" }}
+                    whileHover={{ scale: 1.15, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 10 }}
+                  >
+                    <item.icon className="w-8 h-8 text-white relative z-10" />
+                  </motion.div>
+
+                  <motion.h3
+                    className="font-bold text-base mb-2 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    {item.label}
+                  </motion.h3>
+                  <motion.p
+                    className="text-xs font-medium transition-colors duration-300"
+                    style={{ color: "var(--text-tertiary)" }}
+                    whileHover={{ scale: 1.02 }}
+                  >
+                    {item.description}
+                  </motion.p>
+                </motion.div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </SectionContainer>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer group/scroll"
+        animate={{
+          y: [0, 10, 0],
+        }}
+        transition={{
+          duration: 2,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      >
+        <div
+          className="w-6 h-10 rounded-full flex justify-center backdrop-blur-sm border transition-colors duration-300 group-hover/scroll:border-primary-500"
+          style={{
+            background: "var(--bg-card)",
+            borderColor: "var(--border-primary)",
+          }}
+        >
+          <motion.div
+            className="w-1 h-3 rounded-full mt-2 transition-colors duration-300 group-hover/scroll:bg-primary-500"
+            style={{ background: "var(--text-tertiary)" }}
+            animate={{
+              y: [0, 12, 0],
+            }}
+            transition={{
+              duration: 2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
           />
-        ))}
-      </div>
+        </div>
+
+        {/* Scroll Text */}
+        <motion.div
+          className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 text-xs opacity-0 group-hover/scroll:opacity-100 transition-opacity duration-300"
+          style={{ color: "var(--text-tertiary)" }}
+        >
+          اكتشف المزيد
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+};
+
+// Floating Particles Component
+const FloatingParticles = () => {
+  const particles = Array.from({ length: 15 });
+
+  return (
+    <div className="absolute inset-0 pointer-events-none">
+      {particles.map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-1 h-1 rounded-full transition-colors duration-300"
+          style={{
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+            background: "var(--primary-400)",
+            opacity: 0.3,
+          }}
+          animate={{
+            y: [0, -20, 0],
+            opacity: [0.3, 0.7, 0.3],
+          }}
+          transition={{
+            duration: 3 + Math.random() * 4,
+            repeat: Infinity,
+            delay: Math.random() * 2,
+          }}
+        />
+      ))}
     </div>
   );
 };
 
-// Categories Section Component
+// Categories Section with Dark/Light Mode Integration
 const CategoriesSection = () => {
-  const [categories, setCategories] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const safetyCategories = [
-      {
-        id: 'head-protection',
-        name: 'حماية الرأس',
-        description: 'خوذات واقية بمواصفات عالمية للحماية من الصدمات والسقوط',
-        image: '/api/placeholder/400/300',
-        productCount: 24,
-        featuredCount: 8,
-        gradient: 'from-blue-500 to-blue-600',
-        bgGradient: 'from-blue-50/80 to-blue-100/60 dark:from-blue-950/40 dark:to-blue-900/30',
-        link: '/categories/head-protection',
-        icon: HardHat,
-      },
-      {
-        id: 'eye-protection',
-        name: 'حماية العين',
-        description: 'نظارات واقية من الشظايا والمواد الكيميائية والأشعة الضارة',
-        image: '/api/placeholder/400/300',
-        productCount: 18,
-        featuredCount: 6,
-        gradient: 'from-emerald-500 to-emerald-600',
-        bgGradient: 'from-emerald-50/80 to-emerald-100/60 dark:from-emerald-950/40 dark:to-emerald-900/30',
-        link: '/categories/eye-protection',
-        icon: Glasses,
-      },
-      {
-        id: 'hearing-protection',
-        name: 'حماية السمع',
-        description: 'سدادات وأغطية أذن واقية من الضوضاء العالية في بيئات العمل',
-        image: '/api/placeholder/400/300',
-        productCount: 15,
-        featuredCount: 5,
-        gradient: 'from-purple-500 to-purple-600',
-        bgGradient: 'from-purple-50/80 to-purple-100/60 dark:from-purple-950/40 dark:to-purple-900/30',
-        link: '/categories/hearing-protection',
-        icon: Headphones,
-      },
-      {
-        id: 'respiratory-protection',
-        name: 'حماية الجهاز التنفسي',
-        description: 'أقنعة تنفس وكمامات للحماية من الغبار والأبخرة والمواد الضارة',
-        image: '/api/placeholder/400/300',
-        productCount: 32,
-        featuredCount: 12,
-        gradient: 'from-orange-500 to-orange-600',
-        bgGradient: 'from-orange-50/80 to-orange-100/60 dark:from-orange-950/40 dark:to-orange-900/30',
-        link: '/categories/respiratory-protection',
-        icon: Shield,
-      },
-      {
-        id: 'hand-protection',
-        name: 'حماية اليدين',
-        description: 'قفازات واقية من المواد الكيميائية والحرارة والقطع',
-        image: '/api/placeholder/400/300',
-        productCount: 28,
-        featuredCount: 10,
-        gradient: 'from-red-500 to-red-600',
-        bgGradient: 'from-red-50/80 to-red-100/60 dark:from-red-950/40 dark:to-red-900/30',
-        link: '/categories/hand-protection',
-        icon: ShieldCheck,
-      },
-      {
-        id: 'body-protection',
-        name: 'ملابس واقية',
-        description: 'بدلات وملابس واقية من المواد الخطرة والظروف القاسية',
-        image: '/api/placeholder/400/300',
-        productCount: 20,
-        featuredCount: 7,
-        gradient: 'from-indigo-500 to-indigo-600',
-        bgGradient: 'from-indigo-50/80 to-indigo-100/60 dark:from-indigo-950/40 dark:to-indigo-900/30',
-        link: '/categories/body-protection',
-        icon: Flame,
-      },
-    ];
-
-    setCategories(safetyCategories);
-    setLoading(false);
-  }, []);
-
-  if (loading) {
-    return (
-      <section className="py-16 lg:py-24 bg-bg-secondary">
-        <SectionContainer>
-          <div className="text-center mb-16">
-            <div className="h-8 w-64 bg-muted rounded-full animate-pulse mx-auto mb-4" />
-            <div className="h-4 w-96 bg-muted rounded-full animate-pulse mx-auto" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="animate-pulse">
-                <div className="h-48 bg-muted rounded-3xl mb-4" />
-                <div className="h-6 bg-muted rounded-full mb-2" />
-                <div className="h-4 bg-muted rounded-full mb-2" />
-                <div className="h-10 bg-muted rounded-full" />
-              </div>
-            ))}
-          </div>
-        </SectionContainer>
-      </section>
-    );
-  }
+  const categories = [
+    {
+      id: "head-protection",
+      name: "حماية الرأس",
+      description: "خوذات واقية بمواصفات عالمية للحماية من الصدمات والسقوط",
+      productCount: 24,
+      featuredCount: 8,
+      gradient: "from-blue-500 to-blue-600",
+      darkGradient: "from-blue-400 to-blue-500",
+      bgGradient:
+        "from-blue-50 to-blue-100 dark:from-blue-950/50 dark:to-blue-900/30",
+      icon: HardHat,
+    },
+    {
+      id: "eye-protection",
+      name: "حماية العين",
+      description: "نظارات واقية من الشظايا والمواد الكيميائية والأشعة الضارة",
+      productCount: 18,
+      featuredCount: 6,
+      gradient: "from-emerald-500 to-emerald-600",
+      darkGradient: "from-emerald-400 to-emerald-500",
+      bgGradient:
+        "from-emerald-50 to-emerald-100 dark:from-emerald-950/50 dark:to-emerald-900/30",
+      icon: Glasses,
+    },
+    {
+      id: "hearing-protection",
+      name: "حماية السمع",
+      description: "سدادات وأغطية أذن واقية من الضوضاء العالية في بيئات العمل",
+      productCount: 15,
+      featuredCount: 5,
+      gradient: "from-purple-500 to-purple-600",
+      darkGradient: "from-purple-400 to-purple-500",
+      bgGradient:
+        "from-purple-50 to-purple-100 dark:from-purple-950/50 dark:to-purple-900/30",
+      icon: Headphones,
+    },
+    {
+      id: "respiratory-protection",
+      name: "حماية الجهاز التنفسي",
+      description:
+        "أقنعة تنفس وكمامات للحماية من الغبار والأبخرة والمواد الضارة",
+      productCount: 32,
+      featuredCount: 12,
+      gradient: "from-primary-500 to-primary-600",
+      darkGradient: "from-primary-400 to-primary-500",
+      bgGradient:
+        "from-primary-50 to-primary-100 dark:from-primary-950/50 dark:to-primary-900/30",
+      icon: Shield,
+    },
+  ];
 
   return (
-    <section className="py-16 lg:py-24 bg-bg-secondary">
-      <SectionContainer>
-        {/* Section Header */}
+    <section
+      className="relative py-20 lg:py-28 overflow-hidden transition-colors duration-300"
+      style={{ background: "var(--bg-primary)" }}
+    >
+      {/* Background Pattern */}
+      <div className="absolute inset-0 transition-colors duration-300">
+        <div
+          className="absolute inset-0 transition-colors duration-300"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--border-primary) 1px, transparent 0)`,
+            backgroundSize: "40px 40px",
+            opacity: 0.03,
+          }}
+        />
+      </div>
+
+      {/* Floating Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute top-1/4 -left-20 w-60 h-60 rounded-full blur-3xl transition-colors duration-300"
+          style={{ background: "var(--primary-400)", opacity: 0.1 }}
+          animate={{
+            scale: [1, 1.1, 1],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-1/4 -right-20 w-80 h-80 rounded-full blur-3xl transition-colors duration-300"
+          style={{ background: "var(--accent-gold)", opacity: 0.08 }}
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.1, 0.3, 0.1],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        />
+      </div>
+
+      <SectionContainer className="relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16 max-w-4xl mx-auto"
+          className="text-center mb-16"
         >
-          <Badge className="mb-4 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border-primary-200 dark:border-primary-800">
+          <Badge
+            className="mb-4 px-4 py-2 transition-all duration-300 hover:scale-105 font-medium backdrop-blur-sm border transition-colors duration-300"
+            style={{
+              background: "var(--primary-50)",
+              borderColor: "var(--primary-200)",
+              color: "var(--primary-700)",
+            }}
+          >
             <Shield className="w-4 h-4 ml-2" />
             فئات المنتجات
           </Badge>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-text-primary">
-            حلول <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-primary-700">شاملة للسلامة</span>
+          <h2
+            className="text-4xl lg:text-5xl font-bold mb-6 transition-colors duration-300"
+            style={{ color: "var(--text-primary)" }}
+          >
+            حلول{" "}
+            <span
+              className="text-transparent bg-clip-text transition-colors duration-300"
+              style={{ color: "var(--primary-700)" }}
+            >
+              شاملة للسلامة
+            </span>
           </h2>
-          <p className="text-lg max-w-2xl mx-auto leading-relaxed text-text-tertiary">
-            اكتشف مجموعتنا الكاملة من معدات السلامة الشخصية المصممة لحمايتك في مختلف بيئات العمل
+          <p
+            className="text-lg max-w-2xl mx-auto leading-relaxed transition-colors duration-300"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            اكتشف مجموعتنا الكاملة من معدات السلامة الشخصية المصممة لحمايتك في
+            مختلف بيئات العمل
           </p>
         </motion.div>
 
-        {/* Categories Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {categories.map((category) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          {categories.map((category, index) => (
             <motion.div
               key={category.id}
-              variants={itemVariants}
-              whileHover="hover"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              viewport={{ once: true }}
               className="group relative"
             >
-              <motion.div variants={cardHoverVariants}>
-                <Card className="backdrop-blur-sm rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col border border-border-primary bg-bg-card">
-                  {/* Image Container */}
-                  <div className="relative h-48 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10" />
-                    <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center">
-                      <category.icon className="w-16 h-16 text-gray-400 dark:text-gray-600" />
-                    </div>
+              {/* Glow Effect */}
+              <div
+                className="absolute -inset-2 rounded-3xl opacity-0 group-hover:opacity-100 blur-lg transition-all duration-500 pointer-events-none"
+                style={{ background: "var(--gradient-primary)" }}
+              />
 
-                    {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${category.gradient} opacity-10 group-hover:opacity-20 transition-opacity duration-500`} />
+              <Card
+                className="relative rounded-3xl overflow-hidden h-full border backdrop-blur-sm transition-all duration-500 shadow-lg hover:shadow-2xl transition-colors duration-300"
+                style={{
+                  background: "var(--bg-card)",
+                  borderColor: "var(--border-primary)",
+                }}
+              >
+                {/* Animated Background Gradient */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${category.bgGradient} opacity-50 group-hover:opacity-70 transition-all duration-500`}
+                />
 
-                    {/* Featured Badge */}
-                    <div className="absolute top-4 left-4 z-20">
-                      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-gray-700 dark:text-gray-300">
-                        {category.featuredCount} منتج متميز
-                      </div>
-                    </div>
+                {/* Shine Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000 transition-colors duration-300" />
+
+                <div className="relative z-10 p-6 h-full flex flex-col">
+                  {/* Icon with Modern Hover Effect */}
+                  <div className="mb-4 relative">
+                    <motion.div
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 10,
+                      }}
+                      className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${category.gradient} dark:${category.darkGradient} p-4 flex items-center justify-center shadow-lg relative overflow-hidden group/icon`}
+                    >
+                      {/* Icon Background Animation */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover/icon:opacity-100 transition-opacity duration-300" />
+                      <category.icon className="w-8 h-8 text-white relative z-10" />
+
+                      {/* Pulse Effect */}
+                      <div className="absolute inset-0 rounded-2xl border-2 border-white/30 opacity-0 group-hover/icon:opacity-100 group-hover/icon:animate-ping" />
+                    </motion.div>
                   </div>
 
                   {/* Content */}
-                  <div className="p-6 flex-grow flex flex-col">
-                    <div className="flex-grow">
-                      <h3 className="text-xl font-bold mb-3 text-text-primary group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">
-                        {category.name}
-                      </h3>
+                  <div className="flex-grow space-y-4">
+                    <motion.h3
+                      className="text-xl font-bold transition-colors duration-300 group-hover:text-primary-600"
+                      style={{ color: "var(--text-primary)" }}
+                      whileHover={{ x: -5 }}
+                    >
+                      {category.name}
+                    </motion.h3>
 
-                      <p className="text-sm mb-4 line-clamp-3 leading-relaxed text-text-tertiary">
-                        {category.description}
-                      </p>
+                    <p
+                      className="text-sm leading-relaxed transition-colors duration-300 group-hover:text-gray-700 dark:group-hover:text-gray-300"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      {category.description}
+                    </p>
 
-                      {/* Stats */}
-                      <div className="flex items-center justify-between text-xs mb-4 text-text-muted">
-                        <span className="flex items-center gap-1">
-                          <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${category.gradient}`} />
-                          {category.productCount} منتج
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <Star className="w-3 h-3 text-amber-500" />
-                          {category.featuredCount} متميز
-                        </span>
-                      </div>
-                    </div>
+                    {/* Stats */}
+                    <motion.div
+                      className="flex items-center justify-between text-xs transition-colors duration-300"
+                      style={{ color: "var(--text-muted)" }}
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <span
+                        className="flex items-center gap-2 font-medium px-3 py-1.5 rounded-full backdrop-blur-sm border transition-all duration-300"
+                        style={{
+                          background: "var(--bg-secondary)",
+                          borderColor: "var(--border-primary)",
+                        }}
+                      >
+                        <div
+                          className={`w-2 h-2 rounded-full bg-gradient-to-r ${category.gradient}`}
+                        />
+                        {category.productCount} منتج
+                      </span>
+                      <span
+                        className="flex items-center gap-2 font-medium px-3 py-1.5 rounded-full backdrop-blur-sm border transition-all duration-300"
+                        style={{
+                          background: "var(--bg-secondary)",
+                          borderColor: "var(--border-primary)",
+                        }}
+                      >
+                        <Star className="w-3 h-3 text-amber-500" />
+                        {category.featuredCount} متميز
+                      </span>
+                    </motion.div>
+                  </div>
 
-                    {/* Action Button */}
+                  {/* Action Button */}
+                  <motion.div
+                    className="pt-4 mt-4 border-t transition-colors duration-300 group-hover:border-primary-200"
+                    style={{ borderColor: "var(--border-primary)" }}
+                    whileHover={{ y: -2 }}
+                  >
                     <Button
                       asChild
                       variant="outline"
-                      className="group/btn w-full mt-auto transition-all duration-300 border-border-primary text-text-primary hover:bg-primary-50 dark:hover:bg-primary-900/20"
+                      className="w-full group/btn relative overflow-hidden transition-all duration-500 hover:shadow-lg border-2 font-medium transition-colors duration-300"
+                      style={{
+                        borderColor: "var(--border-primary)",
+                        color: "var(--text-primary)",
+                        background: "var(--bg-card)",
+                      }}
                     >
                       <Link
-                        to={category.link}
-                        className="flex items-center justify-center gap-2"
+                        to={`/categories/${category.id}`}
+                        className="flex items-center justify-center gap-3 relative z-10"
                       >
                         <span>استكشاف الفئة</span>
-                        <ArrowLeft className="w-4 h-4 group-hover/btn:-translate-x-1 transition-transform duration-300" />
+                        <motion.div
+                          whileHover={{ x: -5 }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 10,
+                          }}
+                        >
+                          <ArrowLeft className="w-4 h-4" />
+                        </motion.div>
+
+                        {/* Button Shine Effect */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700" />
                       </Link>
                     </Button>
-                  </div>
+                  </motion.div>
+                </div>
 
-                  {/* Hover Effect */}
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-0 group-hover:opacity-100 translate-x-[100%] group-hover:translate-x-[-100%] transition-all duration-700 pointer-events-none" />
-                </Card>
-              </motion.div>
+                {/* Corner Accents */}
+                <div
+                  className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 rounded-tr-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 transition-colors duration-300"
+                  style={{ borderColor: "var(--primary-500)", opacity: 0.5 }}
+                />
+                <div
+                  className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 rounded-bl-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 transition-colors duration-300"
+                  style={{ borderColor: "var(--primary-500)", opacity: 0.5 }}
+                />
+              </Card>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Bottom CTA */}
+        {/* View All Button */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
           viewport={{ once: true }}
-          className="text-center mt-12"
+          className="text-center mt-16"
         >
-          <Button
-            asChild
-            size="lg"
-            className="group font-semibold px-8 py-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 bg-primary-500 hover:bg-primary-600 text-white"
+          <motion.div
+            whileHover={{ scale: 1.02 }}
+            transition={{ type: "spring", stiffness: 400, damping: 10 }}
           >
-            <Link to="/categories" className="flex items-center gap-3">
-              <span>عرض جميع الفئات</span>
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
-            </Link>
-          </Button>
+            <Button
+              asChild
+              size="lg"
+              className="group relative overflow-hidden font-semibold px-8 py-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 border-0 transition-colors duration-300"
+              style={{
+                background: "var(--gradient-primary)",
+                color: "var(--text-on-primary)",
+              }}
+            >
+              <Link
+                to="/categories"
+                className="flex items-center gap-3 relative z-10"
+              >
+                <span>عرض جميع الفئات</span>
+                <motion.div
+                  whileHover={{ x: -5 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </motion.div>
+
+                {/* Button Glow Effect */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+              </Link>
+            </Button>
+          </motion.div>
         </motion.div>
       </SectionContainer>
     </section>
   );
 };
 
-// Latest Products Section Component
-const LatestProductsSection = () => {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+// Products Section
+const ProductsSection = () => {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [viewMode, setViewMode] = useState("grid");
+  const [sortBy, setSortBy] = useState("featured");
 
-  useEffect(() => {
-    const latestProducts = [
-      {
-        id: 1,
-        name: 'خوذة أمان صناعية',
-        description: 'خوذة واقية بمواصفات أوروبية مع حماية للذقن',
-        price: 245,
-        originalPrice: 299,
-        image: '/api/placeholder/300/300',
-        rating: 4.8,
-        reviewCount: 124,
-        isNew: true,
-        isFeatured: true,
-        category: 'head-protection',
-      },
-      {
-        id: 2,
-        name: 'نظارات وقاية',
-        description: 'نظارات واقية من الأشعة فوق البنفسجية والمواد الكيميائية',
-        price: 89,
-        originalPrice: 120,
-        image: '/api/placeholder/300/300',
-        rating: 4.6,
-        reviewCount: 89,
-        isNew: true,
-        isFeatured: false,
-        category: 'eye-protection',
-      },
-      {
-        id: 3,
-        name: 'سدادات أذن',
-        description: 'سدادات أذن سيليكون للوقاية من الضوضاء العالية',
-        price: 35,
-        originalPrice: 50,
-        image: '/api/placeholder/300/300',
-        rating: 4.4,
-        reviewCount: 67,
-        isNew: false,
-        isFeatured: true,
-        category: 'hearing-protection',
-      },
-      {
-        id: 4,
-        name: 'قناع تنفس N95',
-        description: 'قناع تنفس بفلترة 95% للحماية من الجسيمات الدقيقة',
-        price: 55,
-        originalPrice: 75,
-        image: '/api/placeholder/300/300',
-        rating: 4.9,
-        reviewCount: 203,
-        isNew: true,
-        isFeatured: true,
-        category: 'respiratory-protection',
-      },
-    ];
+  const categories = [
+    { id: "all", name: "جميع المنتجات", count: 156 },
+    { id: "head-protection", name: "حماية الرأس", count: 32 },
+    { id: "eye-protection", name: "حماية العين", count: 28 },
+    { id: "respiratory-protection", name: "حماية التنفس", count: 32 },
+  ];
 
-    setProducts(latestProducts);
-    setLoading(false);
-  }, []);
+  const products = [
+    {
+      id: 1,
+      name: "خوذة برو ماكس - خوذة سلامة صناعية متطورة",
+      price: 899,
+      originalPrice: 1200,
+      category: "head-protection",
+      rating: 4.8,
+      reviewCount: 124,
+      inStock: true,
+      isNew: true,
+      isFeatured: true,
+      description: "خوذة واقية بمواصفات أوروبية مع حماية للذقن وتهوية مدمجة",
+    },
+    {
+      id: 2,
+      name: "نظارات UV+ للحماية من الأشعة فوق البنفسجية",
+      price: 399,
+      originalPrice: 600,
+      category: "eye-protection",
+      rating: 4.6,
+      reviewCount: 89,
+      inStock: true,
+      isNew: true,
+      isFeatured: false,
+      description: "نظارات واقية من الأشعة فوق البنفسجية والمواد الكيميائية",
+    },
+    {
+      id: 3,
+      name: "قناع تنفس N95 متقدم",
+      price: 249,
+      originalPrice: 350,
+      category: "respiratory-protection",
+      rating: 4.9,
+      reviewCount: 67,
+      inStock: true,
+      isNew: false,
+      isFeatured: true,
+      description: "قناع تنفس بفلترة 95% للحماية من الجسيمات الدقيقة",
+    },
+    {
+      id: 4,
+      name: "خوذة السلامة الذكية",
+      price: 1299,
+      originalPrice: 1600,
+      category: "head-protection",
+      rating: 5.0,
+      reviewCount: 203,
+      inStock: false,
+      isNew: true,
+      isFeatured: true,
+      description: "خوذة ذكية مزودة بتقنيات متطورة للسلامة الصناعية",
+    },
+  ];
 
-  if (loading) {
-    return (
-      <section className="py-16 lg:py-24 bg-bg-primary">
-        <SectionContainer>
-          <div className="text-center mb-16">
-            <div className="h-8 w-64 bg-muted rounded-full animate-pulse mx-auto mb-4" />
-            <div className="h-4 w-96 bg-muted rounded-full animate-pulse mx-auto" />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="animate-pulse">
-                <div className="h-48 bg-muted rounded-3xl mb-4" />
-                <div className="h-6 bg-muted rounded-full mb-2" />
-                <div className="h-4 bg-muted rounded-full mb-2" />
-                <div className="h-10 bg-muted rounded-full" />
+  const filteredProducts =
+    selectedCategory === "all"
+      ? products
+      : products.filter((product) => product.category === selectedCategory);
+
+  // Product Card Component
+  const ProductCard = ({ product, viewMode }) => {
+    if (viewMode === "list") {
+      return (
+        <Card
+          className="p-6 rounded-2xl border transition-all duration-500 hover:shadow-xl transition-colors duration-300"
+          style={{
+            background: "var(--bg-card)",
+            borderColor: "var(--border-primary)",
+          }}
+        >
+          <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+            <div
+              className="w-full md:w-48 h-48 rounded-2xl flex items-center justify-center transition-colors duration-300"
+              style={{ background: "var(--bg-secondary)" }}
+            >
+              <Shield
+                className="w-12 h-12 transition-colors duration-300"
+                style={{ color: "var(--text-tertiary)" }}
+              />
+            </div>
+            <div className="flex-1">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div className="flex-1">
+                  <h3
+                    className="text-xl font-bold mb-2 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {product.name}
+                  </h3>
+                  <p
+                    className="mb-3 transition-colors duration-300"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {product.description}
+                  </p>
+                  <div className="flex items-center gap-4 mb-3">
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${
+                            i < Math.floor(product.rating)
+                              ? "text-amber-500 fill-amber-500"
+                              : "text-gray-300 dark:text-gray-600"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span
+                      className="text-sm transition-colors duration-300"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      ({product.reviewCount})
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-col items-end gap-3">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="text-2xl font-bold transition-colors duration-300"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {product.price} ج.م
+                    </span>
+                    {product.originalPrice > product.price && (
+                      <span
+                        className="text-sm line-through transition-colors duration-300"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        {product.originalPrice} ج.م
+                      </span>
+                    )}
+                  </div>
+                  <Button
+                    className={`transition-colors duration-300 ${
+                      product.inStock
+                        ? "bg-primary-700 hover:bg-primary-600 text-white"
+                        : "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+                    }`}
+                    disabled={!product.inStock}
+                  >
+                    <ShoppingCart className="w-4 h-4 ml-2" />
+                    {product.inStock ? "أضف للسلة" : "غير متوفر"}
+                  </Button>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
-        </SectionContainer>
-      </section>
+        </Card>
+      );
+    }
+
+    // Grid View
+    return (
+      <Card
+        className="rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 border transition-colors duration-300 group"
+        style={{
+          background: "var(--bg-card)",
+          borderColor: "var(--border-primary)",
+        }}
+      >
+        <div
+          className="relative h-48 flex items-center justify-center transition-colors duration-300"
+          style={{ background: "var(--bg-secondary)" }}
+        >
+          <Shield
+            className="w-16 h-16 transition-colors duration-300 group-hover:scale-110 transition-transform duration-300"
+            style={{ color: "var(--text-tertiary)" }}
+          />
+
+          {/* Badges */}
+          <div className="absolute top-4 right-4 flex flex-col gap-2">
+            {product.isNew && (
+              <Badge
+                className="text-xs border-0 transition-colors duration-300"
+                style={{
+                  background: "var(--success-500)",
+                  color: "var(--text-on-primary)",
+                }}
+              >
+                جديد
+              </Badge>
+            )}
+            {product.isFeatured && (
+              <Badge
+                className="text-xs border-0 transition-colors duration-300"
+                style={{
+                  background: "var(--accent-gold)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                متميز
+              </Badge>
+            )}
+          </div>
+
+          {!product.inStock && (
+            <div
+              className="absolute inset-0 flex items-center justify-center rounded-t-3xl transition-colors duration-300"
+              style={{ background: "rgba(0,0,0,0.6)" }}
+            >
+              <span
+                className="font-bold text-lg transition-colors duration-300"
+                style={{ color: "var(--text-on-primary)" }}
+              >
+                نفد المخزون
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="p-6">
+          <h3
+            className="font-bold mb-2 line-clamp-2 transition-colors duration-300"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {product.name}
+          </h3>
+
+          <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className={`w-4 h-4 ${
+                    i < Math.floor(product.rating)
+                      ? "text-amber-500 fill-amber-500"
+                      : "text-gray-300 dark:text-gray-600"
+                  }`}
+                />
+              ))}
+            </div>
+            <span
+              className="text-xs transition-colors duration-300"
+              style={{ color: "var(--text-muted)" }}
+            >
+              ({product.reviewCount})
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 mb-4">
+            <span
+              className="text-xl font-bold transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
+              {product.price} ج.م
+            </span>
+            {product.originalPrice > product.price && (
+              <span
+                className="text-sm line-through transition-colors duration-300"
+                style={{ color: "var(--text-muted)" }}
+              >
+                {product.originalPrice} ج.م
+              </span>
+            )}
+          </div>
+
+          <Button
+            className={`w-full transition-colors duration-300 ${
+              product.inStock
+                ? "bg-primary-700 hover:bg-primary-600 text-white"
+                : "bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 cursor-not-allowed"
+            }`}
+            disabled={!product.inStock}
+          >
+            <ShoppingCart className="w-4 h-4 ml-2" />
+            {product.inStock ? "أضف للسلة" : "غير متوفر"}
+          </Button>
+        </div>
+      </Card>
     );
-  }
+  };
 
   return (
-    <section className="py-16 lg:py-24 bg-bg-primary">
+    <section
+      className="py-20 lg:py-28 transition-colors duration-300"
+      style={{ background: "var(--bg-primary)" }}
+    >
       <SectionContainer>
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-16 max-w-4xl mx-auto"
+          className="text-center mb-16"
         >
-          <Badge className="mb-4 px-4 py-2 bg-accent-emerald/20 text-accent-emerald border-accent-emerald/30">
+          <Badge
+            className="mb-4 px-4 py-2 border transition-colors duration-300 font-medium"
+            style={{
+              background: "var(--success-100)",
+              borderColor: "var(--success-200)",
+              color: "var(--success-700)",
+            }}
+          >
             <Sparkles className="w-4 h-4 ml-2" />
-            منتجات جديدة
+            منتجات مميزة
           </Badge>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-text-primary">
-            أحدث 
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-primary-900"> منتجات السلامة </span>
+          <h2
+            className="text-4xl lg:text-5xl font-bold mb-6 transition-colors duration-300"
+            style={{ color: "var(--text-primary)" }}
+          >
+            اكتشف{" "}
+            <span
+              className="text-transparent bg-clip-text transition-colors duration-300"
+              style={{ color: "var(--primary-700)" }}
+            >
+              منتجاتنا
+            </span>
           </h2>
-          <p className="text-lg max-w-2xl mx-auto leading-relaxed text-text-tertiary">
-            اكتشف أحدث الابتكارات في مجال معدات السلامة الشخصية بتقنيات متطورة وجودة عالية
+          <p
+            className="text-lg max-w-2xl mx-auto transition-colors duration-300"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            تصفح مجموعتنا المميزة من معدات السلامة واختر ما يناسب احتياجاتك
           </p>
         </motion.div>
 
-        {/* Products Grid */}
+        {/* Filter Bar */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-12 p-6 rounded-2xl border transition-colors duration-300"
+          style={{
+            background: "var(--bg-secondary)",
+            borderColor: "var(--border-primary)",
+          }}
         >
-          {products.map((product) => (
-            <motion.div
-              key={product.id}
-              variants={itemVariants}
-              whileHover="hover"
-              className="group relative"
+          <div className="flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                onClick={() => setSelectedCategory(category.id)}
+                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 border transition-colors duration-300 ${
+                  selectedCategory === category.id
+                    ? "bg-primary-700 text-white border-primary-500"
+                    : "bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-primary-300 dark:hover:border-primary-500"
+                }`}
+              >
+                {category.name} ({category.count})
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-4">
+            {/* View Mode Toggle */}
+            <div
+              className="flex items-center gap-1 p-1 rounded-xl transition-colors duration-300"
+              style={{ background: "var(--bg-card)" }}
             >
-              <motion.div variants={cardHoverVariants}>
-                <Card className="backdrop-blur-sm rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col border border-border-primary bg-bg-card">
-                  {/* Product Image */}
-                  <div className="relative h-48 overflow-hidden">
-                    <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center">
-                      <Shield className="w-16 h-16 text-gray-400 dark:text-gray-600" />
-                    </div>
-                    
-                    {/* Badges */}
-                    <div className="absolute top-4 right-4 flex flex-col gap-2">
-                      {product.isNew && (
-                        <Badge className="bg-accent-emerald text-white border-0 text-xs">
-                          جديد
-                        </Badge>
-                      )}
-                      {product.isFeatured && (
-                        <Badge className="bg-accent-gold text-gray-900 border-0 text-xs">
-                          متميز
-                        </Badge>
-                      )}
-                    </div>
+              <button
+                onClick={() => setViewMode("grid")}
+                className={`p-2 rounded-lg transition-all duration-300 ${
+                  viewMode === "grid"
+                    ? "bg-primary-700 text-white"
+                    : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
+              >
+                <Grid className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => setViewMode("list")}
+                className={`p-2 rounded-lg transition-all duration-300 ${
+                  viewMode === "list"
+                    ? "bg-primary-700 text-white"
+                    : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                }`}
+              >
+                <List className="w-4 h-4" />
+              </button>
+            </div>
 
-                    {/* Action Buttons */}
-                    <div className="absolute top-4 left-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <Button size="icon" variant="secondary" className="w-8 h-8 rounded-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm">
-                        <Heart className="w-4 h-4" />
-                      </Button>
-                      <Button size="icon" variant="secondary" className="w-8 h-8 rounded-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm">
-                        <Eye className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-
-                  {/* Product Content */}
-                  <div className="p-6 flex-grow flex flex-col">
-                    <div className="flex-grow">
-                      <h3 className="text-lg font-bold mb-2 text-text-primary line-clamp-2">
-                        {product.name}
-                      </h3>
-                      <p className="text-sm text-text-tertiary mb-3 line-clamp-2">
-                        {product.description}
-                      </p>
-
-                      {/* Rating */}
-                      <div className="flex items-center gap-2 mb-3">
-                        <div className="flex items-center gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`w-4 h-4 ${
-                                i < Math.floor(product.rating)
-                                  ? 'text-amber-500 fill-amber-500'
-                                  : 'text-gray-300'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="text-xs text-text-muted">({product.reviewCount})</span>
-                      </div>
-
-                      {/* Price */}
-                      <div className="flex items-center gap-2 mb-4">
-                        <span className="text-xl font-bold text-text-primary">
-                          {product.price} ج.م
-                        </span>
-                        {product.originalPrice > product.price && (
-                          <span className="text-sm text-text-tertiary line-through">
-                            {product.originalPrice} ج.م
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex gap-2">
-                      <Button className="flex-1 bg-primary-500 hover:bg-primary-600 text-white">
-                        <ShoppingCart className="w-4 h-4 ml-2" />
-                        أضف للسلة
-                      </Button>
-                      <Button variant="outline" size="icon" className="border-border-primary">
-                        <Heart className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
-              </motion.div>
-            </motion.div>
-          ))}
+            {/* Sort Dropdown */}
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="px-3 py-2 rounded-xl text-sm border transition-colors duration-300"
+              style={{
+                background: "var(--bg-card)",
+                borderColor: "var(--border-primary)",
+                color: "var(--text-primary)",
+              }}
+            >
+              <option value="featured">المميزة أولاً</option>
+              <option value="newest">الأحدث أولاً</option>
+              <option value="price-low">السعر: من الأقل للأعلى</option>
+              <option value="price-high">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
         </motion.div>
 
-        {/* View All Button */}
+        {/* Products Grid/List */}
+        <div
+          className={
+            viewMode === "grid"
+              ? "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
+              : "space-y-6"
+          }
+        >
+          {filteredProducts.map((product, index) => (
+            <motion.div
+              key={product.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={viewMode === "grid" ? { y: -8 } : {}}
+            >
+              <ProductCard product={product} viewMode={viewMode} />
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Enhanced View All Button */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -734,7 +1357,12 @@ const LatestProductsSection = () => {
             asChild
             variant="outline"
             size="lg"
-            className="group font-semibold px-8 py-6 rounded-2xl border-border-primary text-text-primary hover:bg-primary-50 dark:hover:bg-primary-900/20"
+            className="group font-semibold px-8 py-6 rounded-2xl transition-colors duration-300"
+            style={{
+              borderColor: "var(--border-primary)",
+              color: "var(--text-primary)",
+              background: "var(--bg-card)",
+            }}
           >
             <Link to="/products" className="flex items-center gap-3">
               <span>عرض جميع المنتجات</span>
@@ -747,838 +1375,242 @@ const LatestProductsSection = () => {
   );
 };
 
-// Modern All Products Section with Filter Sidebar
-const AllProductsSection = () => {
-  const [products, setProducts] = useState([]);
-  const [filteredProducts, setFilteredProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [priceRange, setPriceRange] = useState([0, 1000]);
-  const [sortBy, setSortBy] = useState('newest');
-  const [selectedBrands, setSelectedBrands] = useState([]);
-  const [selectedRatings, setSelectedRatings] = useState([]);
-
-  const categories = [
-    { id: 'all', name: 'جميع المنتجات', count: 128 },
-    { id: 'head-protection', name: 'حماية الرأس', count: 24 },
-    { id: 'eye-protection', name: 'حماية العين', count: 18 },
-    { id: 'hearing-protection', name: 'حماية السمع', count: 15 },
-    { id: 'respiratory-protection', name: 'حماية التنفس', count: 32 },
-    { id: 'hand-protection', name: 'حماية اليدين', count: 28 },
-    { id: 'body-protection', name: 'ملابس واقية', count: 20 },
+// Business Solutions Section
+const BusinessSolutionsSection = () => {
+  const solutions = [
+    {
+      icon: Building,
+      title: "حلول للقطاع الصناعي",
+      description: "معدات سلامة متخصصة للمصانع والمنشآت الصناعية",
+      features: ["خوذات السلامة", "ملابس واقية", "أحذية السلامة"],
+    },
+    {
+      icon: Construction,
+      title: "حلول للإنشاءات",
+      description: "معدات حماية شاملة لمواقع البناء والتشييد",
+      features: ["معدات الارتفاع", "حماية السمع", "نظارات الوقاية"],
+    },
+    {
+      icon: Factory,
+      title: "حلول للمختبرات",
+      description: "معدات سلامة متطورة للمختبرات والمراكز البحثية",
+      features: ["كمامات متخصصة", "قفازات واقية", "نظارات السلامة"],
+    },
   ];
-
-  const brands = [
-    { id: '3m', name: '3M', count: 25 },
-    { id: 'honeywell', name: 'Honeywell', count: 18 },
-    { id: 'msa', name: 'MSA', count: 12 },
-    { id: 'uvex', name: 'Uvex', count: 15 },
-    { id: 'deltaplus', name: 'Delta Plus', count: 8 },
-  ];
-
-  const ratings = [
-    { stars: 5, count: 45 },
-    { stars: 4, count: 32 },
-    { stars: 3, count: 18 },
-    { stars: 2, count: 8 },
-    { stars: 1, count: 5 },
-  ];
-
-  useEffect(() => {
-    const allProducts = Array.from({ length: 12 }, (_, i) => ({
-      id: i + 1,
-      name: `منتج السلامة ${i + 1}`,
-      description: 'وصف المنتج ومميزاته في مجال الحماية والسلامة',
-      price: Math.floor(Math.random() * 500) + 50,
-      originalPrice: Math.floor(Math.random() * 200) + 600,
-      image: '/api/placeholder/300/300',
-      rating: 4 + Math.random(),
-      reviewCount: Math.floor(Math.random() * 200),
-      category: categories[Math.floor(Math.random() * (categories.length - 1)) + 1].id,
-      brand: brands[Math.floor(Math.random() * brands.length)].id,
-      isNew: i < 4,
-      isFeatured: i % 3 === 0,
-    }));
-
-    setProducts(allProducts);
-    setFilteredProducts(allProducts);
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    let filtered = products;
-
-    // Filter by search query
-    if (searchQuery) {
-      filtered = filtered.filter(product =>
-        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        product.description.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    }
-
-    // Filter by category
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter(product => product.category === selectedCategory);
-    }
-
-    // Filter by price range
-    filtered = filtered.filter(product =>
-      product.price >= priceRange[0] && product.price <= priceRange[1]
-    );
-
-    // Filter by brands
-    if (selectedBrands.length > 0) {
-      filtered = filtered.filter(product => selectedBrands.includes(product.brand));
-    }
-
-    // Filter by ratings
-    if (selectedRatings.length > 0) {
-      filtered = filtered.filter(product => 
-        selectedRatings.some(rating => Math.floor(product.rating) === rating)
-      );
-    }
-
-    // Sort products
-    switch (sortBy) {
-      case 'price-low':
-        filtered.sort((a, b) => a.price - b.price);
-        break;
-      case 'price-high':
-        filtered.sort((a, b) => b.price - a.price);
-        break;
-      case 'rating':
-        filtered.sort((a, b) => b.rating - a.rating);
-        break;
-      case 'newest':
-      default:
-        filtered.sort((a, b) => b.id - a.id);
-        break;
-    }
-
-    setFilteredProducts(filtered);
-  }, [searchQuery, selectedCategory, priceRange, sortBy, selectedBrands, selectedRatings, products]);
-
-  const toggleBrand = (brandId) => {
-    setSelectedBrands(prev =>
-      prev.includes(brandId)
-        ? prev.filter(id => id !== brandId)
-        : [...prev, brandId]
-    );
-  };
-
-  const toggleRating = (rating) => {
-    setSelectedRatings(prev =>
-      prev.includes(rating)
-        ? prev.filter(r => r !== rating)
-        : [...prev, rating]
-    );
-  };
 
   return (
-    <section className="py-16 lg:py-24 bg-bg-secondary">
+    <section
+      className="py-20 lg:py-28 transition-colors duration-300"
+      style={{ background: "var(--bg-secondary)" }}
+    >
       <SectionContainer>
-        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
-          <Badge className="mb-4 px-4 py-2 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border-primary-200 dark:border-primary-800">
-            <Shield className="w-4 h-4 ml-2" />
-            متجر السلامة
+          <Badge
+            className="mb-4 px-4 py-2 border transition-colors duration-300 font-medium"
+            style={{
+              background: "var(--primary-50)",
+              borderColor: "var(--primary-200)",
+              color: "var(--primary-700)",
+            }}
+          >
+            <TrendingUp className="w-4 h-4 ml-2" />
+            حلول متخصصة
           </Badge>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-text-primary">
-            جميع <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-primary-900">منتجاتنا</span>
+          <h2
+            className="text-4xl lg:text-5xl font-bold mb-6 transition-colors duration-300"
+            style={{ color: "var(--text-primary)" }}
+          >
+            حلول{" "}
+            <span
+              className="text-transparent bg-clip-text transition-colors duration-300"
+              style={{ color: "var(--primary-700)" }}
+            >
+              متكاملة
+            </span>{" "}
+            لمختلف القطاعات
           </h2>
-          <p className="text-lg max-w-2xl mx-auto leading-relaxed text-text-tertiary">
-            تصفح مجموعتنا الكاملة من معدات السلامة الشخصية واختر ما يناسب احتياجاتك
+          <p
+            className="text-lg max-w-2xl mx-auto transition-colors duration-300"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            نقدم حلول سلامة مخصصة تلبي احتياجات مختلف القطاعات الصناعية
+            والإنشائية
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Filter Sidebar */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="lg:col-span-1"
-          >
-            <div className="bg-bg-card rounded-3xl p-6 border border-border-primary shadow-lg sticky top-24">
-              {/* Search */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-text-primary mb-3">البحث</h3>
-                <div className="relative">
-                  <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-text-muted w-4 h-4" />
-                  <input
-                    type="text"
-                    placeholder="ابحث في المنتجات..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-4 pr-10 py-2 rounded-2xl border border-border-primary bg-bg-primary text-text-primary placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
-                  />
-                </div>
-              </div>
-
-              {/* Categories */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-text-primary mb-3">الفئات</h3>
-                <div className="space-y-2">
-                  {categories.map(category => (
-                    <button
-                      key={category.id}
-                      onClick={() => setSelectedCategory(category.id)}
-                      className={`w-full flex items-center justify-between p-2 rounded-xl text-sm transition-all duration-200 ${
-                        selectedCategory === category.id
-                          ? 'bg-primary-500 text-white'
-                          : 'text-text-tertiary hover:bg-primary-50 dark:hover:bg-primary-900/20'
-                      }`}
-                    >
-                      <span>{category.name}</span>
-                      <span className={`px-2 py-1 rounded-full text-xs ${
-                        selectedCategory === category.id
-                          ? 'bg-white/20'
-                          : 'bg-gray-100 dark:bg-gray-800'
-                      }`}>
-                        {category.count}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Price Range */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-text-primary mb-3">نطاق السعر</h3>
-                <div className="space-y-3">
-                  <div className="flex justify-between text-sm text-text-tertiary">
-                    <span>{priceRange[0]} ج.م</span>
-                    <span>{priceRange[1]} ج.م</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <input
-                      type="range"
-                      min="0"
-                      max="1000"
-                      value={priceRange[0]}
-                      onChange={(e) => setPriceRange([parseInt(e.target.value), priceRange[1]])}
-                      className="flex-1"
-                    />
-                    <input
-                      type="range"
-                      min="0"
-                      max="1000"
-                      value={priceRange[1]}
-                      onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
-                      className="flex-1"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Brands */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-text-primary mb-3">العلامات التجارية</h3>
-                <div className="space-y-2">
-                  {brands.map(brand => (
-                    <label key={brand.id} className="flex items-center gap-3 cursor-pointer group">
-                      <input
-                        type="checkbox"
-                        checked={selectedBrands.includes(brand.id)}
-                        onChange={() => toggleBrand(brand.id)}
-                        className="rounded border-border-primary text-primary-500 focus:ring-primary-500"
-                      />
-                      <span className="text-sm text-text-tertiary group-hover:text-text-primary transition-colors">
-                        {brand.name}
-                      </span>
-                      <span className="text-xs text-text-muted ml-auto">({brand.count})</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Ratings */}
-              <div className="mb-6">
-                <h3 className="font-semibold text-text-primary mb-3">التقييمات</h3>
-                <div className="space-y-2">
-                  {ratings.map((rating, index) => (
-                    <label key={index} className="flex items-center gap-3 cursor-pointer group">
-                      <input
-                        type="checkbox"
-                        checked={selectedRatings.includes(rating.stars)}
-                        onChange={() => toggleRating(rating.stars)}
-                        className="rounded border-border-primary text-primary-500 focus:ring-primary-500"
-                      />
-                      <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`w-3 h-3 ${
-                              i < rating.stars
-                                ? 'text-amber-500 fill-amber-500'
-                                : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <span className="text-xs text-text-muted">({rating.count})</span>
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Clear Filters */}
-              <Button
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedCategory('all');
-                  setPriceRange([0, 1000]);
-                  setSelectedBrands([]);
-                  setSelectedRatings([]);
-                }}
-                variant="outline"
-                className="w-full border-border-primary text-text-primary hover:bg-primary-50 dark:hover:bg-primary-900/20"
-              >
-                مسح الفلاتر
-              </Button>
-            </div>
-          </motion.div>
-
-          {/* Products Grid */}
-          <div className="lg:col-span-3">
-            {/* Sort Bar */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {solutions.map((solution, index) => (
             <motion.div
+              key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="bg-bg-card rounded-3xl p-4 mb-6 border border-border-primary shadow-sm"
+              transition={{ duration: 0.6, delay: index * 0.1 }}
+              whileHover={{ y: -5 }}
+              className="group"
             >
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="text-sm text-text-tertiary">
-                  عرض <span className="font-semibold text-text-primary">{filteredProducts.length}</span> منتج
-                </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-sm text-text-tertiary">ترتيب حسب:</span>
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="px-3 py-2 rounded-xl border border-border-primary bg-bg-primary text-text-primary focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm"
-                  >
-                    <option value="newest">الأحدث أولاً</option>
-                    <option value="price-low">السعر: من الأقل للأعلى</option>
-                    <option value="price-high">السعر: من الأعلى للأقل</option>
-                    <option value="rating">الأعلى تقييماً</option>
-                  </select>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Products Grid */}
-            {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="animate-pulse">
-                    <div className="h-48 bg-muted rounded-3xl mb-4" />
-                    <div className="h-6 bg-muted rounded-full mb-2" />
-                    <div className="h-4 bg-muted rounded-full mb-2" />
-                    <div className="h-10 bg-muted rounded-full" />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <>
-                <motion.div
-                  variants={containerVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6"
+              <Card
+                className="p-8 rounded-3xl border transition-all duration-500 hover:shadow-2xl transition-colors duration-300"
+                style={{
+                  background: "var(--bg-card)",
+                  borderColor: "var(--border-primary)",
+                }}
+              >
+                <div
+                  className="w-16 h-16 rounded-2xl p-4 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 transition-colors duration-300"
+                  style={{ background: "var(--gradient-primary)" }}
                 >
-                  {filteredProducts.map((product) => (
-                    <motion.div
-                      key={product.id}
-                      variants={itemVariants}
-                      whileHover="hover"
-                      className="group relative"
+                  <solution.icon className="w-8 h-8 text-white" />
+                </div>
+
+                <h3
+                  className="text-xl font-bold mb-4 transition-colors duration-300"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {solution.title}
+                </h3>
+
+                <p
+                  className="mb-6 transition-colors duration-300"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {solution.description}
+                </p>
+
+                <ul className="space-y-2">
+                  {solution.features.map((feature, i) => (
+                    <li
+                      key={i}
+                      className="flex items-center gap-2 text-sm transition-colors duration-300"
+                      style={{ color: "var(--text-tertiary)" }}
                     >
-                      <motion.div variants={cardHoverVariants}>
-                        <Card className="backdrop-blur-sm rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 h-full flex flex-col border border-border-primary bg-bg-card">
-                          {/* Product Image */}
-                          <div className="relative h-48 overflow-hidden">
-                            <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center">
-                              <Shield className="w-16 h-16 text-gray-400 dark:text-gray-600" />
-                            </div>
-                            
-                            {/* Badges */}
-                            <div className="absolute top-4 right-4 flex flex-col gap-2">
-                              {product.isNew && (
-                                <Badge className="bg-accent-emerald text-white border-0 text-xs">
-                                  جديد
-                                </Badge>
-                              )}
-                              {product.isFeatured && (
-                                <Badge className="bg-accent-gold text-gray-900 border-0 text-xs">
-                                  متميز
-                                </Badge>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Product Content */}
-                          <div className="p-6 flex-grow flex flex-col">
-                            <div className="flex-grow">
-                              <h3 className="text-lg font-bold mb-2 text-text-primary line-clamp-2">
-                                {product.name}
-                              </h3>
-                              <p className="text-sm text-text-tertiary mb-3 line-clamp-2">
-                                {product.description}
-                              </p>
-
-                              {/* Rating */}
-                              <div className="flex items-center gap-2 mb-3">
-                                <div className="flex items-center gap-1">
-                                  {[...Array(5)].map((_, i) => (
-                                    <Star
-                                      key={i}
-                                      className={`w-4 h-4 ${
-                                        i < Math.floor(product.rating)
-                                          ? 'text-amber-500 fill-amber-500'
-                                          : 'text-gray-300'
-                                      }`}
-                                    />
-                                  ))}
-                                </div>
-                                <span className="text-xs text-text-muted">({product.reviewCount})</span>
-                              </div>
-
-                              {/* Price */}
-                              <div className="flex items-center gap-2 mb-4">
-                                <span className="text-xl font-bold text-text-primary">
-                                  {product.price} ج.م
-                                </span>
-                                {product.originalPrice > product.price && (
-                                  <span className="text-sm text-text-tertiary line-through">
-                                    {product.originalPrice} ج.م
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-
-                            {/* Action Buttons */}
-                            <div className="flex gap-2">
-                              <Button className="flex-1 bg-primary-500 hover:bg-primary-600 text-white text-sm">
-                                <ShoppingCart className="w-4 h-4 ml-2" />
-                                أضف للسلة
-                              </Button>
-                              <Button variant="outline" size="icon" className="border-border-primary">
-                                <Heart className="w-4 h-4" />
-                              </Button>
-                            </div>
-                          </div>
-                        </Card>
-                      </motion.div>
-                    </motion.div>
+                      <Check className="w-4 h-4 text-green-500" />
+                      {feature}
+                    </li>
                   ))}
-                </motion.div>
-
-                {/* Load More */}
-                {filteredProducts.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6 }}
-                    viewport={{ once: true }}
-                    className="text-center mt-12"
-                  >
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="group font-semibold px-8 py-6 rounded-2xl border-border-primary text-text-primary hover:bg-primary-50 dark:hover:bg-primary-900/20"
-                    >
-                      <span>تحميل المزيد</span>
-                      <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform duration-300" />
-                    </Button>
-                  </motion.div>
-                )}
-
-                {/* No Results */}
-                {filteredProducts.length === 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-16 col-span-full"
-                  >
-                    <Search className="w-16 h-16 text-text-muted mx-auto mb-4" />
-                    <h3 className="text-2xl font-bold text-text-primary mb-2">لم نعثر على منتجات</h3>
-                    <p className="text-text-tertiary mb-6">جرب تعديل عوامل التصفية أو مصطلحات البحث</p>
-                  </motion.div>
-                )}
-              </>
-            )}
-          </div>
+                </ul>
+              </Card>
+            </motion.div>
+          ))}
         </div>
       </SectionContainer>
     </section>
   );
 };
 
+// CTA Section
+const CTASection = () => {
+  return (
+    <section className="py-16 lg:py-24 bg-gradient-to-br from-gray-900 via-primary-900 to-gray-900 dark:from-gray-950 dark:via-primary-950 dark:to-gray-950 text-white">
+      <SectionContainer>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+          className="text-center max-w-4xl mx-auto"
+        >
+          <h2 className="text-4xl lg:text-5xl font-bold mb-6">
+            مستعدون لحمايتك
+          </h2>
+          <p className="text-lg text-gray-300 mb-12">
+            تواصل مع فريقنا للحصول على استشارة مجانية حول أفضل حلول السلامة
+            لعملك
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <Button
+              asChild
+              size="lg"
+              variant="secondary"
+              className="group px-8 py-6 text-lg bg-white text-primary-600 hover:bg-gray-100"
+            >
+              <Link to="/contact">
+                تواصل معنا
+                <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform duration-300" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-primary-600 px-8 py-6 text-lg"
+            >
+              <Link to="/quote">
+                اطلب عرض سعر
+                <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform duration-300" />
+              </Link>
+            </Button>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-300 text-sm">
+            <a
+              href="tel:+201060917992"
+              className="flex items-center gap-2 hover:text-white transition-all"
+            >
+              <Phone className="w-4 h-4" />
+              <span style={{ direction: "ltr" }}>+2 010 609 179 92</span>
+            </a>
+            <a
+              href="mailto:support@protacta.com"
+              className="flex items-center gap-2 hover:text-white transition-all"
+            >
+              <Mail className="w-4 h-4" /> support@protacta.com
+            </a>
+            <a
+              href="https://maps.google.com/"
+              className="flex items-center gap-2 hover:text-white transition-all"
+            >
+              <MapPin className="w-4 h-4" /> كفر الدوار, محافظة البحيرة, مصر
+            </a>
+          </div>
+        </motion.div>
+      </SectionContainer>
+    </section>
+  );
+};
+
+// Main Home Page Component
 export default function HomePage() {
-  const featuresSectionRef = useRef(null);
-  const prefersReducedMotion = useReducedMotion();
   const [isLoading, setIsLoading] = useState(true);
-  const variants = createVariants(prefersReducedMotion);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 600);
     return () => clearTimeout(timer);
   }, []);
 
-  const stats = [
-    { number: '5000+', label: 'عميل واثق', icon: Users },
-    { number: '12+', label: 'سنة خبرة', icon: Award },
-    { number: '98%', label: 'رضا العملاء', icon: Star },
-    { number: '24/7', label: 'دعم فني', icon: Clock },
-  ];
-
-  const handleScrollClick = () => {
-    if (featuresSectionRef.current) {
-      featuresSectionRef.current.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }
-  };
-
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-bg-primary">
-        <SectionContainer className="py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div className="space-y-6">
-              <div className="h-8 w-64 bg-muted rounded-full animate-pulse" />
-              <div className="space-y-3">
-                <div className="h-16 bg-muted rounded animate-pulse" />
-                <div className="h-16 bg-muted rounded animate-pulse" />
-              </div>
-              <div className="h-6 w-4/5 bg-muted rounded animate-pulse" />
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                {[1, 2].map((i) => (
-                  <div
-                    key={i}
-                    className="h-32 bg-muted rounded-3xl animate-pulse"
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="space-y-6">
-              {[1, 2, 3].map((i) => (
-                <div
-                  key={i}
-                  className="h-40 bg-muted rounded-3xl animate-pulse"
-                />
-              ))}
-            </div>
-          </div>
-        </SectionContainer>
+      <div className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center">
+        <div className="text-center">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+            className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-primary-500 to-primary-600 flex items-center justify-center"
+          >
+            <Shield className="w-8 h-8 text-white" />
+          </motion.div>
+          <p className="text-gray-600 dark:text-gray-400">جاري التحميل...</p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div dir="rtl" className="min-h-screen bg-bg-primary text-text-primary">
-      {/* HERO SECTION */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary-500 via-primary-600 to-accent-sapphire dark:from-primary-700 dark:via-primary-800 dark:to-primary-900">
-        <FloatingIcons />
-        
-        {/* Animated Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {/* Gradient Orbs */}
-          <motion.div
-            className="absolute -top-20 -left-20 w-80 h-80 bg-primary-400/20 dark:bg-primary-600/10 rounded-full blur-3xl"
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.6, 0.3],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-          <motion.div
-            className="absolute -bottom-20 -right-20 w-96 h-96 bg-accent-sapphire/15 dark:bg-accent-sapphire/10 rounded-full blur-3xl"
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.2, 0.5, 0.2],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 2,
-            }}
-          />
-
-          {/* Grid Overlay */}
-          <div
-            className="absolute inset-0 opacity-[0.02] dark:opacity-[0.03]"
-            style={{
-              backgroundImage: `linear-gradient(var(--primary-500) 1px, transparent 1px),
-                         linear-gradient(90deg, var(--primary-500) 1px, transparent 1px)`,
-              backgroundSize: '60px 60px',
-            }}
-          />
-        </div>
-
-        <SectionContainer className="py-16 lg:py-24 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-            {/* Content Section */}
-            <motion.div
-              initial="initial"
-              animate="animate"
-              variants={variants.staggerContainer}
-              className="space-y-8 lg:space-y-4 text-white"
-            >
-              {/* Badge */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                <Badge className="px-4 py-2 bg-white/20 backdrop-blur-sm border-white/30 text-white">
-                  <Zap className="w-4 h-4 ml-2" />
-                  السلامة أولاً
-                </Badge>
-              </motion.div>
-
-              {/* Heading */}
-              <motion.div variants={variants.fadeInUp} className="space-y-6">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight tracking-tight">
-                  <span className="block">حماية</span>
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-primary-900">
-                    استثنائية
-                  </span>
-                  <span className="block">لبيئات العمل</span>
-                </h1>
-              </motion.div>
-
-              {/* Description */}
-              <motion.p
-                variants={variants.fadeInUp}
-                className="text-lg sm:text-xl max-w-xl leading-relaxed font-light opacity-90"
-              >
-                بروتكتا توفر أحدث حلول السلامة الشخصية بجودة عالمية لحماية العاملين في مختلف المجالات الصناعية والإنشائية
-              </motion.p>
-
-              {/* Stats */}
-              <motion.div
-                variants={variants.staggerContainer}
-                className="grid grid-cols-2 gap-4 mt-8"
-              >
-                {stats.slice(0, 2).map((stat, i) => (
-                  <motion.div
-                    key={i}
-                    variants={variants.fadeInUp}
-                    className="group relative p-5 rounded-2xl backdrop-blur-md transition-all duration-500 hover:scale-105 bg-white/10 border border-white/20"
-                  >
-                    <div className="text-center space-y-3">
-                      <div className="w-12 h-12 mx-auto rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 bg-white/20">
-                        <stat.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div className="text-2xl font-bold text-white">
-                        {stat.number}
-                      </div>
-                      <div className="text-sm font-medium text-white/80">
-                        {stat.label}
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </motion.div>
-
-              {/* CTA Buttons */}
-              <motion.div
-                variants={variants.fadeInUp}
-                className="flex flex-col sm:flex-row gap-4 mt-8"
-              >
-                <Button
-                  asChild
-                  size="lg"
-                  className="group relative overflow-hidden font-semibold px-8 py-6 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 bg-white text-primary-600 hover:bg-gray-100"
-                >
-                  <Link to="/products" className="flex items-center gap-3">
-                    <span>تسوق الآن</span>
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-1000" />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="group px-8 py-6 rounded-2xl border-2 backdrop-blur-sm transition-all duration-300 hover:scale-105 border-white text-white hover:bg-white hover:text-primary-600"
-                >
-                  <Link to="/categories" className="flex items-center gap-2">
-                    <span>استكشاف الفئات</span>
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform duration-300" />
-                  </Link>
-                </Button>
-              </motion.div>
-            </motion.div>
-
-            {/* Categories Slider */}
-            <motion.div
-              initial={{ opacity: 0, x: 60 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.3,
-                ease: 'easeOut',
-              }}
-              className="relative"
-            >
-              <HeroCategoriesSlider />
-            </motion.div>
-          </div>
-        </SectionContainer>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer group z-10"
-          animate={{
-            y: [0, 12, 0],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          onClick={handleScrollClick}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <div className="w-6 h-10 border-2 rounded-full flex justify-center backdrop-blur-sm group-hover:border-primary-300 transition-colors duration-300 border-white/50">
-            <motion.div
-              className="w-1 h-3 rounded-full mt-2 group-hover:bg-primary-300 transition-colors duration-300 bg-white/70"
-              animate={{
-                y: [0, 16, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            />
-          </div>
-        </motion.div>
-      </section>
-
-      {/* CATEGORIES SECTION */}
+    <div
+      dir="rtl"
+      className="min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+    >
+      <HeroSection />
       <CategoriesSection />
-
-      {/* LATEST PRODUCTS SECTION */}
-      <LatestProductsSection />
-
-      {/* ALL PRODUCTS SECTION */}
-      <AllProductsSection />
-
-      {/* CONTACT BANNER */}
-      <section className="py-16 lg:py-24 bg-gradient-to-br from-gray-900 via-primary-900 to-gray-900 dark:from-gray-950 dark:via-primary-950 dark:to-gray-950 text-white">
-        <SectionContainer>
-          <motion.div
-            initial="initial"
-            whileInView="animate"
-            variants={variants.staggerContainer}
-            viewport={{ once: true }}
-            className="text-center max-w-4xl mx-auto"
-          >
-            <motion.h2
-              variants={variants.fadeInUp}
-              className="text-4xl lg:text-5xl font-bold mb-6"
-            >
-              مستعدون لحمايتك
-            </motion.h2>
-            <motion.p
-              variants={variants.fadeInUp}
-              className="text-lg text-gray-300 mb-12"
-            >
-              تواصل مع فريقنا للحصول على استشارة مجانية حول أفضل حلول السلامة لعملك
-            </motion.p>
-
-            <motion.div
-              variants={variants.fadeInUp}
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
-            >
-              <Button
-                asChild
-                size="lg"
-                variant="secondary"
-                className="group px-8 py-6 text-lg bg-white text-primary-600 hover:bg-gray-100"
-              >
-                <Link to="/contact">
-                  تواصل معنا
-                  <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform duration-300" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white text-white hover:bg-white hover:text-primary-600 px-8 py-6 text-lg"
-              >
-                <Link to="/quote">
-                  اطلب عرض سعر
-                  <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform duration-300" />
-                </Link>
-              </Button>
-            </motion.div>
-
-            <motion.div
-              variants={variants.fadeIn}
-              className="flex flex-col sm:flex-row items-center justify-center gap-8 text-gray-300 text-sm"
-            >
-              <a
-                href="tel:+201001188044"
-                className="flex items-center gap-2 hover:text-white transition-all"
-              >
-                <Phone className="w-4 h-4" /> +20 100 118 8044
-              </a>
-              <a
-                href="mailto:info@protacta.com"
-                className="flex items-center gap-2 hover:text-white transition-all"
-              >
-                <Mail className="w-4 h-4" /> info@protacta.com
-              </a>
-              <a
-                href="https://maps.google.com/"
-                className="flex items-center gap-2 hover:text-white transition-all"
-              >
-                <MapPin className="w-4 h-4" /> محافظة البحيرة, مصر 
-              </a>
-            </motion.div>
-          </motion.div>
-        </SectionContainer>
-      </section>
-
-      {/* Global Styles */}
-      <style jsx>{`
-        .line-clamp-2 {
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-        .line-clamp-3 {
-          display: -webkit-box;
-          -webkit-line-clamp: 3;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-      `}</style>
+      <ProductsSection />
+      <BusinessSolutionsSection />
+      <CTASection />
     </div>
   );
 }

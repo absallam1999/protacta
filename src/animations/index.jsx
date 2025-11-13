@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 
 // ======= PAGE TRANSITIONS =======
 export const pageVariants = {
@@ -13,13 +13,13 @@ export const pageVariants = {
   out: {
     opacity: 0,
     y: -20,
-  }
+  },
 };
 
 export const pageTransition = {
   type: "tween",
   ease: "anticipate",
-  duration: 0.5
+  duration: 0.5,
 };
 
 export const PageAnimation = ({ children, className = "" }) => (
@@ -42,24 +42,24 @@ export const containerVariants = {
     opacity: 1,
     transition: {
       delayChildren: 0.3,
-      staggerChildren: 0.1
-    }
-  }
+      staggerChildren: 0.1,
+    },
+  },
 };
 
 export const itemVariants = {
-  hidden: { 
-    opacity: 0, 
-    y: 20 
+  hidden: {
+    opacity: 0,
+    y: 20,
   },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
       duration: 0.5,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 export const StaggerContainer = ({ children, className = "" }) => (
@@ -84,143 +84,143 @@ export const StaggerItem = ({ children, className = "" }) => (
 export const fadeInUp = {
   initial: {
     y: 60,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     y: 0,
     opacity: 1,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 export const fadeInDown = {
   initial: {
     y: -60,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     y: 0,
     opacity: 1,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 export const fadeInLeft = {
   initial: {
     x: -60,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     x: 0,
     opacity: 1,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 export const fadeInRight = {
   initial: {
     x: 60,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     x: 0,
     opacity: 1,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 export const fadeInScale = {
   initial: {
     scale: 0.9,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     scale: 1,
     opacity: 1,
     transition: {
       duration: 0.5,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 // ======= COMPONENT ANIMATIONS =======
 export const cardHover = {
   initial: {
     scale: 1,
-    y: 0
+    y: 0,
   },
   hover: {
     scale: 1.02,
     y: -5,
     transition: {
       duration: 0.3,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 export const buttonHover = {
   initial: {
-    scale: 1
+    scale: 1,
   },
   hover: {
     scale: 1.05,
     transition: {
       duration: 0.2,
-      ease: "easeInOut"
-    }
+      ease: "easeInOut",
+    },
   },
   tap: {
-    scale: 0.95
-  }
+    scale: 0.95,
+  },
 };
 
 export const iconHover = {
   initial: {
     scale: 1,
-    rotate: 0
+    rotate: 0,
   },
   hover: {
     scale: 1.1,
     rotate: 5,
     transition: {
       duration: 0.2,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 export const navItemHover = {
   initial: {
-    scale: 1
+    scale: 1,
   },
   hover: {
     scale: 1.05,
     color: "var(--primary-500)",
     transition: {
-      duration: 0.2
-    }
-  }
+      duration: 0.2,
+    },
+  },
 };
 
 // ======= LOADING ANIMATIONS =======
 export const pulseAnimation = {
   initial: {
     scale: 1,
-    opacity: 1
+    opacity: 1,
   },
   animate: {
     scale: [1, 1.05, 1],
@@ -228,23 +228,23 @@ export const pulseAnimation = {
     transition: {
       duration: 2,
       repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 export const shimmerAnimation = {
   initial: {
-    x: "-100%"
+    x: "-100%",
   },
   animate: {
     x: "100%",
     transition: {
       duration: 1.5,
       repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 export const spinnerRotation = {
@@ -253,30 +253,68 @@ export const spinnerRotation = {
     transition: {
       duration: 1,
       repeat: Infinity,
-      ease: "linear"
-    }
-  }
+      ease: "linear",
+    },
+  },
+};
+
+// ======= SEARCH ANIMATIONS =======
+export const searchOverlayVariants = {
+  hidden: {
+    opacity: 0,
+    transition: {
+      duration: 0.3,
+      ease: "easeInOut",
+    },
+  },
+  visible: {
+    opacity: 1,
+    transition: {
+      duration: 0.4,
+      ease: "easeOut",
+    },
+  },
+};
+
+export const searchContentVariants = {
+  hidden: {
+    scale: 0.9,
+    opacity: 0,
+    y: 20,
+    transition: {
+      duration: 0.3,
+    },
+  },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.4,
+      ease: "easeOut",
+    },
+  },
 };
 
 // ======= SPECIAL EFFECTS =======
 export const floatingAnimation = {
   initial: {
-    y: 0
+    y: 0,
   },
   animate: {
     y: [-10, 10, -10],
     transition: {
       duration: 3,
       repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 export const bounceIn = {
   initial: {
     scale: 0.3,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     scale: 1,
@@ -284,15 +322,15 @@ export const bounceIn = {
     transition: {
       type: "spring",
       stiffness: 300,
-      damping: 15
-    }
-  }
+      damping: 15,
+    },
+  },
 };
 
 export const slideInFromBottom = {
   initial: {
     y: 100,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     y: 0,
@@ -300,16 +338,16 @@ export const slideInFromBottom = {
     transition: {
       type: "spring",
       stiffness: 100,
-      damping: 15
-    }
-  }
+      damping: 15,
+    },
+  },
 };
 
 // ======= NOTIFICATION ANIMATIONS =======
 export const toastEnter = {
   initial: {
     x: 300,
-    opacity: 0
+    opacity: 0,
   },
   animate: {
     x: 0,
@@ -317,9 +355,9 @@ export const toastEnter = {
     transition: {
       type: "spring",
       stiffness: 200,
-      damping: 20
-    }
-  }
+      damping: 20,
+    },
+  },
 };
 
 export const toastExit = {
@@ -328,15 +366,19 @@ export const toastExit = {
     opacity: 0,
     transition: {
       duration: 0.3,
-      ease: "easeIn"
-    }
-  }
+      ease: "easeIn",
+    },
+  },
 };
 
 // ======= REUSABLE ANIMATION COMPONENTS =======
 
 // Animated Card Component
-export const AnimatedCard = ({ children, className = "", whileHover = true }) => (
+export const AnimatedCard = ({
+  children,
+  className = "",
+  whileHover = true,
+}) => (
   <motion.div
     className={className}
     initial="initial"
@@ -346,7 +388,7 @@ export const AnimatedCard = ({ children, className = "", whileHover = true }) =>
     variants={{
       initial: fadeInScale.initial,
       animate: fadeInScale.animate,
-      hover: cardHover.hover
+      hover: cardHover.hover,
     }}
   >
     {children}
@@ -368,11 +410,7 @@ export const AnimatedButton = ({ children, className = "", ...props }) => (
 
 // Animated Icon Component
 export const AnimatedIcon = ({ children, className = "" }) => (
-  <motion.div
-    className={className}
-    whileHover="hover"
-    variants={iconHover}
-  >
+  <motion.div className={className} whileHover="hover" variants={iconHover}>
     {children}
   </motion.div>
 );
@@ -382,7 +420,7 @@ export const LoadingSpinner = ({ size = "medium", className = "" }) => {
   const sizes = {
     small: "w-4 h-4",
     medium: "w-8 h-8",
-    large: "w-12 h-12"
+    large: "w-12 h-12",
   };
 
   return (
@@ -421,8 +459,8 @@ export const ScrollProgress = () => (
 );
 
 // ======= ANIMATION HOOKS =======
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 
 export const useScrollAnimation = (threshold = 0.1) => {
   const ref = useRef(null);
@@ -436,7 +474,7 @@ export const useHoverAnimation = () => {
 
   const hoverProps = {
     onHoverStart: () => setIsHovered(true),
-    onHoverEnd: () => setIsHovered(false)
+    onHoverEnd: () => setIsHovered(false),
   };
 
   return { isHovered, hoverProps };
@@ -449,7 +487,7 @@ export const animationPresets = {
     initial: { opacity: 0, y: 60 },
     whileInView: { opacity: 1, y: 0 },
     transition: { duration: 0.8, ease: "easeOut" },
-    viewport: { once: true, margin: "-100px" }
+    viewport: { once: true, margin: "-100px" },
   },
 
   featureCard: {
@@ -457,31 +495,31 @@ export const animationPresets = {
     whileInView: { opacity: 1, scale: 1 },
     whileHover: { scale: 1.02, y: -5 },
     transition: { duration: 0.5, ease: "easeOut" },
-    viewport: { once: true }
+    viewport: { once: true },
   },
 
   productGrid: {
     initial: { opacity: 0 },
     whileInView: { opacity: 1 },
     transition: { staggerChildren: 0.1 },
-    viewport: { once: true }
+    viewport: { once: true },
   },
 
   // Navigation
   navLink: {
     whileHover: { scale: 1.05, color: "var(--primary-500)" },
-    whileTap: { scale: 0.95 }
+    whileTap: { scale: 0.95 },
   },
 
   // Interactive Elements
   interactiveCard: {
-    whileHover: { 
-      scale: 1.02, 
+    whileHover: {
+      scale: 1.02,
       y: -8,
-      transition: { type: "spring", stiffness: 300 }
+      transition: { type: "spring", stiffness: 300 },
     },
-    whileTap: { scale: 0.98 }
-  }
+    whileTap: { scale: 0.98 },
+  },
 };
 
 // ======= EXPORT ALL ANIMATIONS =======
@@ -515,6 +553,10 @@ export default {
   shimmerAnimation,
   spinnerRotation,
 
+  // Search Animations
+  searchOverlayVariants,
+  searchContentVariants,
+
   // Special Effects
   floatingAnimation,
   bounceIn,
@@ -537,5 +579,5 @@ export default {
   useHoverAnimation,
 
   // Presets
-  animationPresets
+  animationPresets,
 };

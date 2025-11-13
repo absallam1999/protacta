@@ -1,5 +1,5 @@
-import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   PageAnimation,
   StaggerContainer,
@@ -7,121 +7,494 @@ import {
   fadeInUp,
   cardHover,
   buttonHover,
-} from '../../animations';
+} from "../../animations";
+import {
+  Filter,
+  X,
+  Search,
+  Star,
+  ShoppingCart,
+  Truck,
+  Shield,
+  CheckCircle,
+  ChevronLeft,
+  Grid,
+  List,
+  Eye,
+  Hand,
+  Package,
+  Flame,
+  Heart,
+} from "lucide-react";
 
 export default function CategoriesPage() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState("all");
   const [priceRange, setPriceRange] = useState([0, 5000]);
   const [minRating, setMinRating] = useState(0);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [expandedFilters, setExpandedFilters] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState("name");
+  const [viewMode, setViewMode] = useState("grid");
 
   // Sample Data
   const categories = [
-    { id: 'all', name: 'جميع الفئات', count: 156, icon: 'M4 6h16M4 12h16M4 18h16' },
-    { id: 'helmets', name: 'الخوذات', count: 32, icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z' },
-    { id: 'glasses', name: 'نظارات الحماية', count: 28, icon: 'M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z' },
-    { id: 'gloves', name: 'القفازات', count: 45, icon: 'M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m.684 2.684c.404-.404.684-.957.684-1.542 0-.586-.28-1.138-.684-1.542m-1.368 0C7.596 10.154 7.316 9.602 7.316 9c0-.602.28-1.154.684-1.558m1.368 0c.404-.404.684-.957.684-1.542 0-.586-.28-1.138-.684-1.542M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z' },
-    { id: 'shoes', name: 'أحذية السلامة', count: 18, icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
-    { id: 'extinguishers', name: 'معدات الإطفاء', count: 12, icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
-    { id: 'firstaid', name: 'الإسعافات الأولية', count: 21, icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' },
+    {
+      id: "all",
+      name: "جميع الفئات",
+      count: 156,
+      icon: Grid,
+      color: "from-primary-800 to-primary-400",
+    },
+    {
+      id: "helmets",
+      name: "الخوذات",
+      count: 32,
+      icon: Shield,
+      color: "from-primary-800 to-primary-400",
+    },
+    {
+      id: "glasses",
+      name: "نظارات الحماية",
+      count: 28,
+      icon: Eye,
+      color: "from-primary-800 to-primary-400",
+    },
+    {
+      id: "gloves",
+      name: "القفازات",
+      count: 45,
+      icon: Hand,
+      color: "from-primary-800 to-primary-400",
+    },
+    {
+      id: "shoes",
+      name: "أحذية السلامة",
+      count: 18,
+      icon: Package,
+      color: "from-primary-800 to-primary-400",
+    },
+    {
+      id: "extinguishers",
+      name: "معدات الإطفاء",
+      count: 12,
+      icon: Flame,
+      color: "from-primary-800 to-primary-400",
+    },
+    {
+      id: "firstaid",
+      name: "الإسعافات الأولية",
+      count: 21,
+      icon: Heart,
+      color: "from-primary-800 to-primary-400",
+    },
   ];
 
   const allProducts = [
-    { id: 1, name: 'خوذة برو ماكس', price: 899, category: 'helmets', rating: 4.8, inStock: true },
-    { id: 2, name: 'نظارات UV+', price: 399, category: 'glasses', rating: 4.6, inStock: true },
-    { id: 3, name: 'قفازات حرارية', price: 249, category: 'gloves', rating: 4.9, inStock: true },
-    { id: 4, name: 'حذاء فولاذي', price: 1299, category: 'shoes', rating: 5.0, inStock: false },
-    { id: 5, 'name': 'طفاية CO2', price: 1899, category: 'extinguishers', rating: 4.7, inStock: true },
-    { id: 6, name: 'صندوق إسعاف', price: 599, category: 'firstaid', rating: 4.5, inStock: true },
+    {
+      id: 1,
+      name: "خوذة برو ماكس - خوذة سلامة صناعية متطورة",
+      price: 899,
+      category: "helmets",
+      rating: 4.8,
+      inStock: true,
+      features: ["مقاومة الصدمات", "تهوية مدمجة", "خفة الوزن"],
+      image: "/products/helmet-pro-max.jpg",
+      delivery: "شحن سريع",
+    },
+    {
+      id: 2,
+      name: "نظارات UV+ للحماية من الأشعة فوق البنفسجية",
+      price: 399,
+      category: "glasses",
+      rating: 4.6,
+      inStock: true,
+      features: ["حماية UV 100%", "مقاومة للخدش", "إطار مرن"],
+      image: "/products/safety-glasses-uv.jpg",
+      delivery: "شحن مجاني",
+    },
+    {
+      id: 3,
+      name: "قفازات حرارية عازلة للحرارة العالية",
+      price: 249,
+      category: "gloves",
+      rating: 4.9,
+      inStock: true,
+      features: ["عزل حراري", "مقاومة للقطع", "مرونة عالية"],
+      image: "/products/thermal-gloves.jpg",
+      delivery: "شحن سريع",
+    },
+    {
+      id: 4,
+      name: "حذاء فولاذي للسلامة الصناعية",
+      price: 1299,
+      category: "shoes",
+      rating: 5.0,
+      inStock: false,
+      features: ["نعل فولاذي", "مقاوم للانزلاق", "مضاد للكهرباء"],
+      image: "/products/steel-toe-shoes.jpg",
+      delivery: "شحن مجاني",
+    },
+    {
+      id: 5,
+      name: "طفاية حريق CO2 عالية الجودة",
+      price: 1899,
+      category: "extinguishers",
+      rating: 4.7,
+      inStock: true,
+      features: ["سعة 6 كجم", "شهادة الجودة", "سهلة الاستخدام"],
+      image: "/products/co2-extinguisher.jpg",
+      delivery: "شحن سريع",
+    },
+    {
+      id: 6,
+      name: "صندوق إسعافات أولية متكامل",
+      price: 599,
+      category: "firstaid",
+      rating: 4.5,
+      inStock: true,
+      features: ["24 قطعة", "مطابق للمواصفات", "سهل الحمل"],
+      image: "/products/first-aid-kit.jpg",
+      delivery: "شحن مجاني",
+    },
+  ];
+
+  // Add this custom dropdown component
+  const SortDropdown = ({ value, onChange, options }) => {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const selectedOption =
+      options.find((opt) => opt.value === value) || options[0];
+
+    return (
+      <div className="relative">
+        <motion.button
+          onClick={() => setIsOpen(!isOpen)}
+          className="flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 min-w-[200px] justify-between"
+          style={{
+            background: "var(--bg-glass)",
+            border: "var(--glass-border)",
+            color: "var(--text-primary)",
+          }}
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <span>{selectedOption.label}</span>
+          <motion.div
+            animate={{ rotate: isOpen ? 180 : 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </motion.div>
+        </motion.button>
+
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="absolute top-full left-0 right-0 mt-2 z-50 rounded-xl shadow-lg overflow-hidden"
+              style={{
+                background: "var(--bg-card)",
+                border: "var(--glass-border)",
+                backdropFilter: "var(--backdrop-blur)",
+              }}
+            >
+              {options.map((option) => (
+                <motion.button
+                  key={option.value}
+                  onClick={() => {
+                    onChange(option.value);
+                    setIsOpen(false);
+                  }}
+                  className={`w-full text-right px-4 py-3 transition-all duration-200 flex items-center justify-between ${
+                    value === option.value
+                      ? "text-primary-600"
+                      : "hover:bg-bg-secondary"
+                  }`}
+                  style={{
+                    color:
+                      value === option.value
+                        ? "var(--primary-600)"
+                        : "var(--text-primary)",
+                    background:
+                      value === option.value
+                        ? "var(--primary-50)"
+                        : "transparent",
+                  }}
+                  whileHover={{ x: 4 }}
+                >
+                  <span>{option.label}</span>
+                  {value === option.value && (
+                    <CheckCircle
+                      className="w-4 h-4"
+                      style={{ color: "var(--primary-500)" }}
+                    />
+                  )}
+                </motion.button>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Close dropdown when clicking outside */}
+        {isOpen && (
+          <div
+            className="fixed inset-0 z-40"
+            onClick={() => setIsOpen(false)}
+          />
+        )}
+      </div>
+    );
+  };
+
+  // Define sort options
+  const sortOptions = [
+    { value: "name", label: "الاسم من أ إلى ي" },
+    { value: "price-low", label: "السعر: من الأقل للأعلى" },
+    { value: "price-high", label: "السعر: من الأعلى للأقل" },
+    { value: "rating", label: "الأعلى تقييماً" },
   ];
 
   // Filter Logic
   const filteredProducts = useMemo(() => {
     let filtered = allProducts;
 
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter(p => p.category === selectedCategory);
+    if (selectedCategory !== "all") {
+      filtered = filtered.filter((p) => p.category === selectedCategory);
     }
 
-    filtered = filtered.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1]);
-    filtered = filtered.filter(p => p.rating >= minRating);
-    if (inStockOnly) filtered = filtered.filter(p => p.inStock);
+    if (searchQuery) {
+      filtered = filtered.filter((p) =>
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
+    }
+
+    filtered = filtered.filter(
+      (p) => p.price >= priceRange[0] && p.price <= priceRange[1],
+    );
+    filtered = filtered.filter((p) => p.rating >= minRating);
+    if (inStockOnly) filtered = filtered.filter((p) => p.inStock);
+
+    // Sort products
+    filtered.sort((a, b) => {
+      switch (sortBy) {
+        case "price-low":
+          return a.price - b.price;
+        case "price-high":
+          return b.price - a.price;
+        case "rating":
+          return b.rating - a.rating;
+        case "name":
+        default:
+          return a.name.localeCompare(b.name);
+      }
+    });
 
     return filtered;
-  }, [selectedCategory, priceRange, minRating, inStockOnly]);
+  }, [
+    selectedCategory,
+    priceRange,
+    minRating,
+    inStockOnly,
+    searchQuery,
+    sortBy,
+  ]);
 
-  const selectedCatName = categories.find(c => c.id === selectedCategory)?.name || 'المنتجات';
+  const selectedCatName =
+    categories.find((c) => c.id === selectedCategory)?.name || "المنتجات";
 
   return (
-    <PageAnimation className="min-h-screen bg-bg-primary">
+    <PageAnimation
+      className="min-h-screen transition-colors duration-300"
+      style={{ background: "var(--bg-primary)" }}
+    >
+      {/* Hero Section */}
+      <section
+        className="relative py-16 md:py-20 overflow-hidden transition-colors duration-300"
+        style={{ background: "var(--gradient-subtle)" }}
+      >
+        {/* Background Pattern */}
+        <div
+          className="absolute inset-0 transition-colors duration-300"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, var(--border-primary) 1px, transparent 0)`,
+            backgroundSize: "32px 32px",
+            opacity: 0.03,
+          }}
+        />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-bg-secondary to-bg-tertiary py-16 md:py-20">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <motion.div className="text-center" variants={fadeInUp} initial="initial" animate="animate">
-            <h1 className="text-4xl md:text-6xl font-bold text-text-primary mb-4">
-              <span className="bg-gradient-to-r from-primary-600 to-primary-700 bg-clip-text text-transparent">
+        <div className="container mx-auto px-4 max-w-7xl relative z-10">
+          <motion.div
+            className="text-center"
+            variants={fadeInUp}
+            initial="initial"
+            animate="animate"
+          >
+            <motion.div
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 transition-colors duration-300"
+              style={{
+                background: "var(--primary-50)",
+                border: "1px solid var(--primary-200)",
+                color: "var(--primary-700)",
+              }}
+            >
+              <Shield className="w-4 h-4" />
+              <span className="font-medium text-sm">معدات سلامة معتمدة</span>
+            </motion.div>
+
+            <h1
+              className="text-4xl md:text-6xl font-bold mb-4 transition-colors duration-300"
+              style={{ color: "var(--text-primary)" }}
+            >
+              <span
+                style={{
+                  background: "var(--gradient-primary)",
+                  backgroundClip: "text",
+                  WebkitBackgroundClip: "text",
+                  color: "transparent",
+                }}
+              >
                 {selectedCatName}
               </span>
             </h1>
-            <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-              اكتشف مجموعتنا المعتمدة من معدات السلامة عالية الجودة
+            <p
+              className="text-lg max-w-2xl mx-auto transition-colors duration-300"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              اكتشف مجموعتنا المعتمدة من معدات السلامة عالية الجودة لحماية أفضل
+              في بيئة العمل
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Main Content: Sidebar + Grid */}
-      <section className="py-12 bg-bg-primary">
+      {/* Main Content */}
+      <section
+        className="py-12 transition-colors duration-300"
+        style={{ background: "var(--bg-primary)" }}
+      >
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-
             {/* Sidebar Filters */}
-            <aside className={`lg:col-span-1 ${expandedFilters ? 'block' : 'hidden lg:block'}`}>
+            <aside
+              className={`lg:col-span-1 ${expandedFilters ? "block" : "hidden lg:block"}`}
+            >
               <motion.div
-                className="bg-bg-card/80 backdrop-blur-sm rounded-2xl p-6 border border-border-glass sticky top-24"
+                className="rounded-2xl p-6 sticky top-24 transition-colors duration-300"
+                style={{
+                  background: "var(--bg-card)",
+                  border: "var(--glass-border)",
+                  backdropFilter: "var(--backdrop-blur)",
+                }}
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
               >
                 {/* Mobile Toggle */}
                 <button
                   onClick={() => setExpandedFilters(!expandedFilters)}
-                  className="lg:hidden w-full flex items-center justify-between text-text-primary font-bold mb-4 pb-3 border-b border-border-primary/30"
+                  className="lg:hidden w-full flex items-center justify-between font-bold mb-4 pb-3 transition-colors duration-300"
+                  style={{
+                    color: "var(--text-primary)",
+                    borderBottom: "1px solid var(--border-primary)",
+                  }}
                 >
-                  <span>الفلاتر</span>
-                  <svg className={`w-5 h-5 transition-transform ${expandedFilters ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                  <span>الفلاتر والبحث</span>
+                  <motion.div
+                    animate={{ rotate: expandedFilters ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </motion.div>
                 </button>
 
-                <div className={expandedFilters ? 'block' : 'hidden lg:block'}>
+                <div className={expandedFilters ? "block" : "hidden lg:block"}>
+                  {/* Search */}
+                  <div className="mb-6">
+                    <div className="relative">
+                      <Search
+                        className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 transition-colors duration-300"
+                        style={{ color: "var(--text-tertiary)" }}
+                      />
+                      <input
+                        type="text"
+                        placeholder="ابحث في المنتجات..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full pl-4 pr-10 py-3 rounded-xl transition-all duration-300"
+                        style={{
+                          background: "var(--bg-glass)",
+                          border: "var(--glass-border)",
+                          color: "var(--text-primary)",
+                        }}
+                      />
+                    </div>
+                  </div>
 
                   {/* Category List */}
                   <div className="mb-8">
-                    <h3 className="font-bold text-text-primary mb-4">الفئات</h3>
+                    <h3
+                      className="font-bold mb-4 transition-colors duration-300"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      الفئات
+                    </h3>
                     <ul className="space-y-2">
-                      {categories.map(cat => (
+                      {categories.map((cat) => (
                         <li key={cat.id}>
-                          <label className="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-bg-secondary/50 transition-all">
+                          <motion.label
+                            className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all duration-300 group"
+                            whileHover={{ scale: 1.02 }}
+                            style={{
+                              background:
+                                selectedCategory === cat.id
+                                  ? "var(--primary-50)"
+                                  : "transparent",
+                            }}
+                          >
                             <input
                               type="radio"
                               name="category"
                               value={cat.id}
                               checked={selectedCategory === cat.id}
-                              onChange={(e) => setSelectedCategory(e.target.value)}
-                              className="w-4 h-4 text-primary-600 focus:ring-primary-500"
+                              onChange={(e) =>
+                                setSelectedCategory(e.target.value)
+                              }
+                              className="w-4 h-4 transition-colors duration-300"
+                              style={{
+                                color: "var(--primary-600)",
+                              }}
                             />
                             <div className="flex-1 flex items-center justify-between">
-                              <div className="flex items-center gap-2">
-                                <svg className="w-5 h-5 text-text-muted" fill="currentColor" viewBox="0 0 24 24">
-                                  <path d={cat.icon} />
-                                </svg>
-                                <span className="text-text-primary font-medium">{cat.name}</span>
+                              <div className="flex items-center gap-3">
+                                <div
+                                  className={`w-10 h-10 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center`}
+                                >
+                                  {/* This will now render the actual icon */}
+                                  <cat.icon className="w-5 h-5 text-white" />
+                                </div>
+                                <span
+                                  className="font-medium transition-colors duration-300 group-hover:text-primary-600"
+                                  style={{
+                                    color:
+                                      selectedCategory === cat.id
+                                        ? "var(--primary-700)"
+                                        : "var(--text-primary)",
+                                  }}
+                                >
+                                  {cat.name}
+                                </span>
                               </div>
-                              <span className="text-text-muted text-sm">({cat.count})</span>
+                              <span
+                                className="text-sm transition-colors duration-300"
+                                style={{ color: "var(--text-tertiary)" }}
+                              >
+                                ({cat.count})
+                              </span>
                             </div>
-                          </label>
+                          </motion.label>
                         </li>
                       ))}
                     </ul>
@@ -129,20 +502,30 @@ export default function CategoriesPage() {
 
                   {/* Price Range */}
                   <div className="mb-8">
-                    <h3 className="font-bold text-text-primary mb-4">نطاق السعر</h3>
-                    <div className="space-y-3">
+                    <h3
+                      className="font-bold mb-4 transition-colors duration-300"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      نطاق السعر
+                    </h3>
+                    <div className="space-y-4">
                       <input
                         type="range"
                         min="0"
                         max="5000"
                         value={priceRange[1]}
-                        onChange={(e) => setPriceRange([priceRange[0], +e.target.value])}
-                        className="w-full h-2 bg-bg-secondary rounded-lg appearance-none cursor-pointer slider"
+                        onChange={(e) =>
+                          setPriceRange([priceRange[0], +e.target.value])
+                        }
+                        className="w-full h-2 rounded-lg appearance-none cursor-pointer transition-colors duration-300"
                         style={{
-                          background: `linear-gradient(to right, var(--primary-500) 0%, var(--primary-500) ${(priceRange[1] / 5000) * 100}%, var(--border-primary) ${(priceRange[1] / 5000) * 100}%, var(--border-primary) 100%)`
+                          background: `linear-gradient(to right, var(--primary-500) 0%, var(--primary-500) ${(priceRange[1] / 5000) * 100}%, var(--border-primary) ${(priceRange[1] / 5000) * 100}%, var(--border-primary) 100%)`,
                         }}
                       />
-                      <div className="flex justify-between text-sm text-text-muted">
+                      <div
+                        className="flex justify-between text-sm transition-colors duration-300"
+                        style={{ color: "var(--text-tertiary)" }}
+                      >
                         <span>ج.م {priceRange[0]}</span>
                         <span>ج.م {priceRange[1]}</span>
                       </div>
@@ -151,155 +534,242 @@ export default function CategoriesPage() {
 
                   {/* Rating */}
                   <div className="mb-8">
-                    <h3 className="font-bold text-text-primary mb-4">التقييم</h3>
-                    <div className="space-y-2">
-                      {[4, 3, 2, 1].map(rating => (
-                        <label key={rating} className="flex items-center gap-2 cursor-pointer">
+                    <h3
+                      className="font-bold mb-4 transition-colors duration-300"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      التقييم
+                    </h3>
+                    <div className="space-y-3">
+                      {[4, 3, 2, 1].map((rating) => (
+                        <motion.label
+                          key={rating}
+                          className="flex items-center gap-3 cursor-pointer p-2 rounded-lg transition-all duration-300 hover:bg-bg-secondary"
+                          whileHover={{ x: 4 }}
+                        >
                           <input
                             type="radio"
                             name="rating"
                             checked={minRating === rating}
                             onChange={() => setMinRating(rating)}
-                            className="w-4 h-4 text-primary-600"
+                            className="w-4 h-4 transition-colors duration-300"
+                            style={{
+                              color: "var(--primary-600)",
+                            }}
                           />
-                          <div className="flex items-center gap-1">
+                          <div className="flex items-center gap-2">
                             {[...Array(5)].map((_, i) => (
-                              <svg
+                              <Star
                                 key={i}
-                                className={`w-4 h-4 ${i < rating ? 'text-yellow-500' : 'text-text-muted/30'}`}
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                              >
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                              </svg>
+                                className={`w-4 h-4 transition-colors duration-300 ${i < rating ? "text-yellow-500 fill-current" : "text-gray-300"}`}
+                              />
                             ))}
-                            <span className="text-text-muted text-sm">&amp; أعلى</span>
+                            <span
+                              className="text-sm transition-colors duration-300"
+                              style={{ color: "var(--text-tertiary)" }}
+                            >
+                              & أعلى
+                            </span>
                           </div>
-                        </label>
+                        </motion.label>
                       ))}
-                      <label className="flex items-center gap-2 cursor-pointer">
+                      <motion.label
+                        className="flex items-center gap-3 cursor-pointer p-2 rounded-lg transition-all duration-300 hover:bg-bg-secondary"
+                        whileHover={{ x: 4 }}
+                      >
                         <input
                           type="radio"
                           name="rating"
                           checked={minRating === 0}
                           onChange={() => setMinRating(0)}
-                          className="w-4 h-4 text-primary-600"
+                          className="w-4 h-4 transition-colors duration-300"
+                          style={{
+                            color: "var(--primary-600)",
+                          }}
                         />
-                        <span className="text-text-muted text-sm">جميع التقييمات</span>
-                      </label>
+                        <span
+                          className="text-sm transition-colors duration-300"
+                          style={{ color: "var(--text-tertiary)" }}
+                        >
+                          جميع التقييمات
+                        </span>
+                      </motion.label>
                     </div>
                   </div>
 
-                  {/* Stock */}
-                  <div>
-                    <label className="flex items-center gap-3 p-3 rounded-xl cursor-pointer hover:bg-bg-secondary/50 transition-all">
+                  {/* Stock & Reset */}
+                  <div className="space-y-4">
+                    <motion.label
+                      className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all duration-300 hover:bg-bg-secondary"
+                      whileHover={{ scale: 1.02 }}
+                    >
                       <input
                         type="checkbox"
                         checked={inStockOnly}
                         onChange={(e) => setInStockOnly(e.target.checked)}
-                        className="w-4 h-4 text-primary-600 rounded focus:ring-primary-500"
+                        className="w-4 h-4 rounded transition-colors duration-300"
+                        style={{
+                          color: "var(--primary-600)",
+                        }}
                       />
-                      <span className="text-text-primary font-medium">متوفر في المخزون فقط</span>
-                    </label>
-                  </div>
+                      <span
+                        className="font-medium transition-colors duration-300"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        متوفر في المخزون فقط
+                      </span>
+                    </motion.label>
 
-                  {/* Reset */}
-                  <motion.button
-                    className="w-full mt-6 bg-bg-secondary/50 hover:bg-bg-secondary text-text-primary font-medium py-3 rounded-xl transition-all"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => {
-                      setSelectedCategory('all');
-                      setPriceRange([0, 5000]);
-                      setMinRating(0);
-                      setInStockOnly(false);
-                    }}
-                  >
-                    إعادة تعيين الفلاتر
-                  </motion.button>
+                    <motion.button
+                      className="w-full py-3 rounded-xl font-medium transition-all duration-300"
+                      style={{
+                        background: "var(--bg-secondary)",
+                        color: "var(--text-primary)",
+                      }}
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => {
+                        setSelectedCategory("all");
+                        setPriceRange([0, 5000]);
+                        setMinRating(0);
+                        setInStockOnly(false);
+                        setSearchQuery("");
+                      }}
+                    >
+                      إعادة تعيين الفلاتر
+                    </motion.button>
+                  </div>
                 </div>
               </motion.div>
             </aside>
 
             {/* Products Grid */}
             <div className="lg:col-span-3">
-              <div className="flex items-center justify-between mb-6">
-                <p className="text-text-secondary">
-                  <strong className="text-text-primary">{filteredProducts.length}</strong> منتج متاح
-                </p>
-                <button
-                  onClick={() => setExpandedFilters(!expandedFilters)}
-                  className="lg:hidden flex items-center gap-2 text-primary-600 font-medium"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-                  </svg>
-                  الفلاتر
-                </button>
+              {/* Header Controls */}
+              <div
+                className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8 p-6 rounded-2xl transition-colors duration-300"
+                style={{
+                  background: "var(--bg-card)",
+                  border: "var(--glass-border)",
+                }}
+              >
+                <div className="flex items-center gap-4">
+                  <p
+                    className="transition-colors duration-300"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    عرض{" "}
+                    <strong style={{ color: "var(--text-primary)" }}>
+                      {filteredProducts.length}
+                    </strong>{" "}
+                    منتج
+                  </p>
+
+                  {/* View Mode Toggle */}
+                  <div
+                    className="flex items-center gap-1 p-1 rounded-xl transition-colors duration-300"
+                    style={{ background: "var(--bg-secondary)" }}
+                  >
+                    <button
+                      onClick={() => setViewMode("grid")}
+                      className={`p-2 rounded-lg transition-all duration-300 ${
+                        viewMode === "grid"
+                          ? "text-white"
+                          : "text-text-tertiary hover:text-text-primary"
+                      }`}
+                      style={{
+                        background:
+                          viewMode === "grid"
+                            ? "var(--gradient-primary)"
+                            : "transparent",
+                      }}
+                    >
+                      <Grid className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setViewMode("list")}
+                      className={`p-2 rounded-lg transition-all duration-300 ${
+                        viewMode === "list"
+                          ? "text-white"
+                          : "text-text-tertiary hover:text-text-primary"
+                      }`}
+                      style={{
+                        background:
+                          viewMode === "list"
+                            ? "var(--gradient-primary)"
+                            : "transparent",
+                      }}
+                    >
+                      <List className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <SortDropdown
+                    value={sortBy}
+                    onChange={setSortBy}
+                    options={sortOptions}
+                  />
+
+                  {/* Mobile Filter Toggle */}
+                  <button
+                    onClick={() => setExpandedFilters(!expandedFilters)}
+                    className="lg:hidden flex items-center gap-2 font-medium transition-colors duration-300"
+                    style={{ color: "var(--primary-600)" }}
+                  >
+                    <Filter className="w-4 h-4" />
+                    الفلاتر
+                  </button>
+                </div>
               </div>
 
+              {/* Products Grid/List */}
               {filteredProducts.length === 0 ? (
-                <motion.div className="text-center py-20" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                  <svg className="w-24 h-24 mx-auto text-text-muted mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
-                  </svg>
-                  <p className="text-xl text-text-secondary">لا توجد منتجات تطابق الفلاتر</p>
+                <motion.div
+                  className="text-center py-20 rounded-2xl transition-colors duration-300"
+                  style={{
+                    background: "var(--bg-card)",
+                    border: "var(--glass-border)",
+                  }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                >
+                  <div
+                    className="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center transition-colors duration-300"
+                    style={{ background: "var(--primary-50)" }}
+                  >
+                    <Search
+                      className="w-10 h-10"
+                      style={{ color: "var(--primary-500)" }}
+                    />
+                  </div>
+                  <h3
+                    className="text-xl font-bold mb-2 transition-colors duration-300"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    لا توجد منتجات
+                  </h3>
+                  <p
+                    className="transition-colors duration-300"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    جرب تعديل الفلاتر أو البحث عن منتج آخر
+                  </p>
                 </motion.div>
-              ) : (
-                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              ) : viewMode === "grid" ? (
+                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filteredProducts.map((product) => (
                     <StaggerItem key={product.id}>
-                      <motion.div
-                        className="group bg-bg-card/80 backdrop-blur-sm rounded-2xl overflow-hidden border border-border-glass hover:shadow-2xl transition-all duration-300 cursor-pointer h-full"
-                        variants={cardHover}
-                        whileHover="hover"
-                      >
-                        <div className="relative bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 h-64 flex items-center justify-center">
-                          <svg className="w-20 h-20 text-text-muted/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                          </svg>
-                          {!product.inStock && (
-                            <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
-                              <span className="text-white font-bold text-lg">نفد المخزون</span>
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="p-5">
-                          <h3 className="font-bold text-text-primary text-lg mb-2 group-hover:text-primary-600 transition-colors">
-                            {product.name}
-                          </h3>
-                          <div className="flex items-center gap-1 mb-3">
-                            {[...Array(5)].map((_, i) => (
-                              <svg
-                                key={i}
-                                className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'text-yellow-500' : 'text-text-muted/30'}`}
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                              >
-                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                              </svg>
-                            ))}
-                            <span className="text-xs text-text-muted ml-1">({product.rating})</span>
-                          </div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-2xl font-bold text-primary-600">ج.م {product.price}</span>
-                            <motion.button
-                              className={`px-4 py-2 rounded-lg font-medium transition-all ${
-                                product.inStock
-                                  ? 'bg-primary-600 hover:bg-primary-700 text-white shadow-md hover:shadow-lg'
-                                  : 'bg-text-muted/20 text-text-muted cursor-not-allowed'
-                              }`}
-                              disabled={!product.inStock}
-                              variants={buttonHover}
-                              whileHover={product.inStock ? 'hover' : {}}
-                              whileTap={product.inStock ? 'tap' : {}}
-                            >
-                              {product.inStock ? 'أضف للسلة' : 'غير متوفر'}
-                            </motion.button>
-                          </div>
-                        </div>
-                      </motion.div>
+                      <ProductCard product={product} viewMode={viewMode} />
+                    </StaggerItem>
+                  ))}
+                </StaggerContainer>
+              ) : (
+                <StaggerContainer className="space-y-4">
+                  {filteredProducts.map((product) => (
+                    <StaggerItem key={product.id}>
+                      <ProductCard product={product} viewMode={viewMode} />
                     </StaggerItem>
                   ))}
                 </StaggerContainer>
@@ -309,27 +779,38 @@ export default function CategoriesPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-gradient-to-t from-bg-secondary to-bg-tertiary py-16">
-        <div className="container mx-auto px-4 max-w-4xl text-center">
-          <motion.div variants={fadeInUp} initial="initial" whileInView="animate">
-            <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
+      {/* CTA Section */}
+      <section
+        className="py-16 transition-colors duration-300"
+        style={{ background: "var(--gradient-luxury)" }}
+      >
+        <div className="container mx-auto px-4 max-w-4xl text-center text-white">
+          <motion.div
+            variants={fadeInUp}
+            initial="initial"
+            whileInView="animate"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
               تحتاج إلى حل مخصص؟
             </h2>
-            <p className="text-text-secondary mb-8">
-              تواصل مع فريق المبيعات للحصول على عرض أسعار مخصص
+            <p className="opacity-90 mb-8">
+              تواصل مع فريق المبيعات للحصول على عرض أسعار مخصص ومنتجات تلبي
+              احتياجاتك
             </p>
             <motion.a
               href="/contact"
-              className="inline-flex items-center gap-3 bg-primary-600 hover:bg-primary-700 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              className="inline-flex items-center gap-3 font-bold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+              style={{
+                background: "var(--bg-glass)",
+                backdropFilter: "var(--backdrop-blur)",
+                border: "var(--glass-border)",
+              }}
               variants={buttonHover}
               whileHover="hover"
               whileTap="tap"
             >
-              <span>احجز استشارة</span>
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
+              <span>احجز استشارة مجانية</span>
+              <ChevronLeft className="w-5 h-5" />
             </motion.a>
           </motion.div>
         </div>
@@ -337,3 +818,206 @@ export default function CategoriesPage() {
     </PageAnimation>
   );
 }
+
+// Product Card Component
+const ProductCard = ({ product, viewMode }) => {
+  if (viewMode === "list") {
+    return (
+      <motion.div
+        className="group rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer"
+        style={{
+          background: "var(--bg-card)",
+          border: "var(--glass-border)",
+        }}
+        variants={cardHover}
+        whileHover="hover"
+      >
+        <div className="flex flex-col md:flex-row">
+          {/* Product Image */}
+          <div
+            className="md:w-64 h-48 flex items-center justify-center transition-colors duration-300"
+            style={{ background: "var(--bg-secondary)" }}
+          >
+            <div
+              className="w-16 h-16 rounded-full flex items-center justify-center transition-colors duration-300"
+              style={{ background: "var(--primary-100)" }}
+            >
+              <Shield
+                className="w-8 h-8"
+                style={{ color: "var(--primary-600)" }}
+              />
+            </div>
+          </div>
+
+          {/* Product Info */}
+          <div className="flex-1 p-6">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+              <div className="flex-1">
+                <h3
+                  className="font-bold text-lg mb-2 transition-colors duration-300 group-hover:text-primary-600"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {product.name}
+                </h3>
+                <p
+                  className="text-sm mb-3 transition-colors duration-300"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {product.features.slice(0, 2).join(" • ")}
+                </p>
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex items-center gap-1">
+                    {[...Array(5)].map((_, i) => (
+                      <Star
+                        key={i}
+                        className={`w-4 h-4 ${i < Math.floor(product.rating) ? "text-yellow-500 fill-current" : "text-gray-300"}`}
+                      />
+                    ))}
+                    <span
+                      className="text-xs transition-colors duration-300"
+                      style={{ color: "var(--text-tertiary)" }}
+                    >
+                      ({product.rating})
+                    </span>
+                  </div>
+                  <div
+                    className="flex items-center gap-1 text-sm transition-colors duration-300"
+                    style={{ color: "var(--text-tertiary)" }}
+                  >
+                    <Truck className="w-4 h-4" />
+                    {product.delivery}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-end gap-3">
+                <span
+                  className="text-2xl font-bold transition-colors duration-300"
+                  style={{ color: "var(--primary-600)" }}
+                >
+                  ج.م {product.price}
+                </span>
+                <motion.button
+                  className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-all ${
+                    product.inStock
+                      ? "text-white shadow-md hover:shadow-lg"
+                      : "cursor-not-allowed"
+                  }`}
+                  style={{
+                    background: product.inStock
+                      ? "var(--gradient-primary)"
+                      : "var(--bg-secondary)",
+                    color: product.inStock
+                      ? "var(--text-on-primary)"
+                      : "var(--text-tertiary)",
+                  }}
+                  disabled={!product.inStock}
+                  variants={buttonHover}
+                  whileHover={product.inStock ? "hover" : {}}
+                  whileTap={product.inStock ? "tap" : {}}
+                >
+                  <ShoppingCart className="w-4 h-4" />
+                  {product.inStock ? "أضف للسلة" : "غير متوفر"}
+                </motion.button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
+
+  // Grid View
+  return (
+    <motion.div
+      className="group rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer h-full"
+      style={{
+        background: "var(--bg-card)",
+        border: "var(--glass-border)",
+      }}
+      variants={cardHover}
+      whileHover="hover"
+    >
+      {/* Product Image */}
+      <div
+        className="relative h-48 flex items-center justify-center transition-colors duration-300"
+        style={{ background: "var(--bg-secondary)" }}
+      >
+        <div
+          className="w-16 h-16 rounded-full flex items-center justify-center transition-colors duration-300"
+          style={{ background: "var(--primary-100)" }}
+        >
+          <Shield className="w-8 h-8" style={{ color: "var(--primary-600)" }} />
+        </div>
+        {!product.inStock && (
+          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+            <span className="text-white font-bold text-lg">نفد المخزون</span>
+          </div>
+        )}
+        <div
+          className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium text-white transition-colors duration-300"
+          style={{ background: "var(--gradient-primary)" }}
+        >
+          <Truck className="w-3 h-3" />
+          {product.delivery}
+        </div>
+      </div>
+
+      {/* Product Info */}
+      <div className="p-5">
+        <h3
+          className="font-bold text-lg mb-2 transition-colors duration-300 group-hover:text-primary-600"
+          style={{ color: "var(--text-primary)" }}
+        >
+          {product.name}
+        </h3>
+
+        <div className="flex items-center gap-1 mb-3">
+          {[...Array(5)].map((_, i) => (
+            <Star
+              key={i}
+              className={`w-4 h-4 ${i < Math.floor(product.rating) ? "text-yellow-500 fill-current" : "text-gray-300"}`}
+            />
+          ))}
+          <span
+            className="text-xs transition-colors duration-300"
+            style={{ color: "var(--text-tertiary)" }}
+          >
+            ({product.rating})
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <span
+            className="text-2xl font-bold transition-colors duration-300"
+            style={{ color: "var(--primary-600)" }}
+          >
+            ج.م {product.price}
+          </span>
+          <motion.button
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all ${
+              product.inStock
+                ? "text-white shadow-md hover:shadow-lg"
+                : "cursor-not-allowed"
+            }`}
+            style={{
+              background: product.inStock
+                ? "var(--gradient-primary)"
+                : "var(--bg-secondary)",
+              color: product.inStock
+                ? "var(--text-on-primary)"
+                : "var(--text-tertiary)",
+            }}
+            disabled={!product.inStock}
+            variants={buttonHover}
+            whileHover={product.inStock ? "hover" : {}}
+            whileTap={product.inStock ? "tap" : {}}
+          >
+            <ShoppingCart className="w-4 h-4" />
+            {product.inStock ? "أضف للسلة" : "غير متوفر"}
+          </motion.button>
+        </div>
+      </div>
+    </motion.div>
+  );
+};

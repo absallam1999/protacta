@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export const useScrollToTop = (dependency) => {
   useEffect(() => {
@@ -6,7 +6,7 @@ export const useScrollToTop = (dependency) => {
       window.scrollTo({
         top: 0,
         left: 0,
-        behavior: 'smooth',
+        behavior: "smooth",
       });
     };
 
@@ -19,7 +19,7 @@ export const useScrollToTop = (dependency) => {
       window.scrollTo(0, 0);
     };
 
-    window.addEventListener('load', handlePageLoad);
-    return () => window.removeEventListener('load', handlePageLoad);
+    window.addEventListener("load", handlePageLoad);
+    return () => window.removeEventListener("load", handlePageLoad);
   }, []);
 };

@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0ea5e9" />
+    <meta name="theme-color" content="#3b82f6" />
     <meta
       name="description"
-      content="متجر السلامة - أفضل منتجات السلامة والحماية بجودة عالية وأسعار منافسة. نوفر معدات السلامة المهنية والوقاية من الحريق."
+      content="بروتاكـتا - أفضل منتجات السلامة والحماية بجودة عالية وأسعار منافسة. نوفر معدات السلامة المهنية والوقاية من الحريق."
     />
     <meta
       name="keywords"
@@ -20,12 +20,12 @@
 
     <!-- Open Graph Meta Tags -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="متجر بروتكتا - Protacta Store" />
+    <meta property="og:title" content="بروتاكـتا - Protacta Store" />
     <meta
       property="og:description"
       content="أفضل منتجات السلامة والحماية بجودة عالية وأسعار منافسة"
     />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content="/og-image.png" />
     <meta property="og:url" content="https://protacta.com" />
     <meta property="og:site_name" content="Protacta Store" />
     <meta property="og:locale" content="ar_EG" />
@@ -42,38 +42,18 @@
 
     <!-- Apple Touch Icons -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png" />
-    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png" />
-    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png" />
-    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png" />
-    <link
-      rel="apple-touch-icon"
-      sizes="114x114"
-      href="/apple-icon-114x114.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="/apple-icon-120x120.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="/apple-icon-144x144.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="152x152"
-      href="/apple-icon-152x152.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="/apple-icon-180x180.png"
-    />
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Web App Manifest -->
-    <link rel="manifest" href="./manifest.json" />
+    <link rel="manifest" href="/manifest.json" />
 
     <!-- Preconnect to External Domains -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -88,27 +68,27 @@
       {
         "@context": "https://schema.org",
         "@type": "Store",
-        "name": "متجر بروتكتا",
+        "name": "بروتاكـتا",
         "description": "متجر متخصص في بيع منتجات السلامة والحماية المهنية",
         "url": "https://protacta.com",
-        "telephone": "+201060917992",
+        "telephone": "+01060917992",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Al-Thawra St, Al-Mahmoudiah 22718, Al-Behira",
+          "streetAddress": "Kafr El Dawar 22628, Al-Behira",
           "addressLocality": "محافظة البحيرة, مصر",
-          "addressRegion": "مركز المحمودية - محافظة البحيرة - مصر",
-          "postalCode": "22718",
+          "addressRegion": " كفرالدوار  - محافظة البحيرة - مصر",
+          "postalCode": "22628",
           "addressCountry": "EG"
         },
         "openingHours": ["Mo-Fr 08:00-18:00", "Sa 09:00-14:00"],
         "priceRange": "$$",
         "currenciesAccepted": "EGP",
-        "paymentAccepted": "Cash, Credit Card, Paymob",
-        "hasMap": "google.com/maps?q=المحمودية,البحيرة,مصر"
+        "paymentAccepted": "Cash, Credit Card, Mobile-Wallets",
+        "hasMap": "google.com/maps?q=كفرالدوار ,البحيرة,مصر"
       }
     </script>
 
-    <title>متجر بروتكتا - Protacta Store | أفضل منتجات السلامة والحماية</title>
+    <title>بروتاكـتا - Protacta Store | أفضل منتجات السلامة والحماية</title>
 
     <!-- Critical CSS for Initial Render -->
     <style>
@@ -118,8 +98,8 @@
         -webkit-font-smoothing: antialiased;
         direction: rtl;
         text-align: right;
-        background-color: #ffffff;
-        color: #1f2937;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
       }
 
       body:not(.app-loaded) {
@@ -129,41 +109,16 @@
       body.app-loaded {
         overflow: auto;
       }
-      [data-theme="dark"] body {
-        background-color: #111827;
-        color: #f9fafb;
-      }
 
       #loading-screen {
         position: fixed;
         inset: 0;
-        background: linear-gradient(
-          -45deg,
-          #0ea5e9,
-          #0c4a6e,
-          #0369a1,
-          #0d9488,
-          #0ea5e9
-        );
-        background-size: 500% 500%;
-        animation: gradientFlow 8s ease infinite;
+        background: var(--bg-primary);
         display: flex;
         align-items: center;
         justify-content: center;
         z-index: 9999;
         overflow: hidden;
-      }
-
-      @keyframes gradientFlow {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
       }
 
       .loading-container {
@@ -172,94 +127,119 @@
         max-width: 90%;
       }
 
+      /* Modern Logo Animation */
       .loading-logo {
-        width: 90px;
-        height: 90px;
-        margin: 0 auto 1.5rem;
-        background: url("/logo-white.svg") center/contain no-repeat;
-        background-size: 70%;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 2rem;
         position: relative;
         opacity: 0;
-        animation: logoReveal 1s ease-out 0.2s forwards;
+        animation: logoReveal 1s ease-out 0.3s forwards;
       }
 
-      .loading-logo::before {
-        content: "";
-        position: absolute;
-        inset: -10px;
-        background: radial-gradient(
-          circle,
-          rgba(255, 255, 255, 0.4) 0%,
-          transparent 70%
-        );
-        border-radius: 50%;
-        opacity: 0;
-        animation: glowPulse 2s ease-in-out infinite 1.2s;
-      }
-
-      .loading-logo::after {
-        content: "P";
-        position: absolute;
-        inset: 0;
+      .logo-shield {
+        width: 100%;
+        height: 100%;
+        background: var(--gradient-primary);
+        border-radius: 24px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 900;
-        font-size: 52px;
-        color: white;
-        background: rgba(255, 255, 255, 0.15);
-        border-radius: 50%;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        position: relative;
+        box-shadow:
+          var(--shadow-glow),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+      .logo-shield img {
+        max-width: 100%;
+        /* max-height: 50px; */
       }
 
       @keyframes logoReveal {
         from {
           opacity: 0;
-          transform: scale(0.8) translateY(20px);
+          transform: scale(0.8) rotate(-180deg);
         }
         to {
           opacity: 1;
-          transform: scale(1) translateY(0);
+          transform: scale(1) rotate(0deg);
         }
       }
 
-      @keyframes glowPulse {
-        0%,
-        100% {
-          opacity: 0;
-          transform: scale(0.8);
+      @keyframes orbitRotate {
+        from {
+          transform: rotate(0deg);
         }
-        50% {
-          opacity: 0.6;
-          transform: scale(1.1);
+        to {
+          transform: rotate(360deg);
         }
       }
 
+      /* Modern Spinner */
       .loading-spinner {
-        width: 64px;
-        height: 64px;
-        border: 4px solid transparent;
-        border-top: 4px solid #ffffff;
-        border-right: 4px solid rgba(255, 255, 255, 0.6);
-        border-radius: 50%;
+        width: 80px;
+        height: 80px;
+        margin: 2rem auto;
         position: relative;
-        margin: 1.5rem auto;
         opacity: 0;
-        animation:
-          fadeInUp 0.8s ease-out 0.6s forwards,
-          spin3D 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite,
-          depthPulse 2.5s ease-in-out infinite;
+        animation: fadeInUp 0.8s ease-out 0.6s forwards;
       }
 
-      .loading-spinner::before {
+      .spinner-core {
+        width: 100%;
+        height: 100%;
+        border: 3px solid transparent;
+        border-top: 3px solid var(--primary-500);
+        border-right: 3px solid var(--primary-400);
+        border-radius: 50%;
+        animation: spin3D 1.6s var(--transition-bounce) infinite;
+        position: relative;
+      }
+
+      .spinner-core::before {
         content: "";
         position: absolute;
         inset: 8px;
-        border: 3px solid rgba(255, 255, 255, 0.3);
-        border-top-color: transparent;
+        border: 2px solid transparent;
+        border-bottom: 2px solid var(--primary-300);
+        border-left: 2px solid var(--primary-200);
         border-radius: 50%;
-        animation: spinReverse 1.8s linear infinite;
+        animation: spinReverse 2s linear infinite;
+      }
+
+      .spinner-particles {
+        position: absolute;
+        inset: 0;
+      }
+
+      .particle {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: var(--primary-500);
+        border-radius: 50%;
+        animation: particleFloat 2s ease-in-out infinite;
+      }
+
+      .particle:nth-child(1) {
+        top: 0;
+        left: 50%;
+        animation-delay: 0s;
+      }
+      .particle:nth-child(2) {
+        top: 50%;
+        right: 0;
+        animation-delay: 0.2s;
+      }
+      .particle:nth-child(3) {
+        bottom: 0;
+        left: 50%;
+        animation-delay: 0.4s;
+      }
+      .particle:nth-child(4) {
+        top: 50%;
+        left: 0;
+        animation-delay: 0.6s;
       }
 
       @keyframes spin3D {
@@ -270,19 +250,19 @@
 
       @keyframes spinReverse {
         to {
-          transform: rotate(-360deg);
+          transform: rotate(-720deg);
         }
       }
 
-      @keyframes depthPulse {
+      @keyframes particleFloat {
         0%,
         100% {
-          box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+          transform: scale(1);
+          opacity: 1;
         }
         50% {
-          box-shadow:
-            0 0 35px rgba(255, 255, 255, 0.7),
-            0 0 50px rgba(14, 165, 233, 0.3);
+          transform: scale(1.5);
+          opacity: 0.5;
         }
       }
 
@@ -297,45 +277,45 @@
         }
       }
 
+      /* Text Styles */
       .loading-text {
-        font-size: 1.35rem;
-        font-weight: 600;
-        color: #ffffff;
+        font-size: var(--font-size-2xl);
+        font-weight: var(--font-weight-bold);
+        color: var(--text-primary);
         margin: 0.5rem 0;
-        letter-spacing: 0.8px;
         opacity: 0;
-        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
         animation: fadeInUp 0.8s ease-out 0.8s forwards;
       }
 
       .loading-subtitle {
-        font-size: 0.95rem;
-        color: rgba(255, 255, 255, 0.85);
+        font-size: var(--font-size-base);
+        color: var(--text-secondary);
         margin-top: 0.5rem;
         opacity: 0;
         animation: fadeInUp 0.8s ease-out 1s forwards;
       }
 
+      /* Modern Progress Bar */
       .loading-progress {
-        width: 200px;
-        height: 4px;
-        background: rgba(255, 255, 255, 0.2);
-        border-radius: 2px;
+        width: 280px;
+        height: 6px;
+        background: var(--bg-secondary);
+        border-radius: var(--radius-sm);
         overflow: hidden;
-        margin: 2rem auto 0;
+        margin: 2.5rem auto 0;
         opacity: 0;
-        backdrop-filter: blur(4px);
         animation: fadeInUp 0.8s ease-out 1.2s forwards;
+        position: relative;
       }
 
       .loading-progress-fill {
         height: 100%;
         width: 0%;
-        background: linear-gradient(90deg, #ffffff, #a5f3fc);
-        border-radius: 2px;
+        background: var(--gradient-primary);
+        border-radius: var(--radius-sm);
         position: relative;
-        animation: progressFill 3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+        animation: progressFill 2.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        box-shadow: var(--shadow-glow);
       }
 
       .loading-progress-fill::after {
@@ -343,7 +323,7 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 30px;
+        width: 40px;
         height: 100%;
         background: linear-gradient(
           90deg,
@@ -354,7 +334,22 @@
       }
 
       @keyframes progressFill {
-        to {
+        0% {
+          width: 0%;
+        }
+        20% {
+          width: 25%;
+        }
+        40% {
+          width: 50%;
+        }
+        60% {
+          width: 75%;
+        }
+        80% {
+          width: 90%;
+        }
+        100% {
           width: 100%;
         }
       }
@@ -368,11 +363,23 @@
         }
       }
 
+      /* Loading Complete Animation */
       .app-loaded #loading-screen {
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.7s ease-out;
+        transition: all var(--transition-slow);
         pointer-events: none;
+      }
+
+      .loading-complete .loading-logo {
+        animation: logoLaunch 0.8s ease-out forwards;
+      }
+
+      @keyframes logoLaunch {
+        to {
+          transform: scale(1.2) translateY(-20px);
+          opacity: 0;
+        }
       }
 
       #root {
@@ -380,29 +387,187 @@
         display: flex;
         flex-direction: column;
       }
+
       * {
         transition:
-          background-color 0.3s ease,
-          color 0.3s ease;
+          background-color var(--transition-normal),
+          color var(--transition-normal);
       }
+
       [data-theme="dark"] {
         color-scheme: dark;
       }
+
       [data-theme="light"] {
         color-scheme: light;
+      }
+
+      /* CSS Variables */
+      :root {
+        /* Primary Palette */
+        --primary-50: #fff8f0;
+        --primary-100: #ffedd5;
+        --primary-200: #fed7aa;
+        --primary-300: #fdba74;
+        --primary-400: #fb923c;
+        --primary-500: #f6a12d;
+        --primary-600: #ea580c;
+        --primary-700: #c2410c;
+        --primary-800: #9a3412;
+        --primary-900: #7c2d12;
+        --primary-950: #431407;
+
+        /* Background System */
+        --bg-primary: var(--white);
+        --bg-secondary: var(--secondary-50);
+        --bg-card: rgba(255, 255, 255, 0.92);
+
+        /* Text System */
+        --text-primary: var(--secondary-900);
+        --text-secondary: var(--secondary-700);
+        --text-tertiary: var(--secondary-600);
+        --text-on-primary: var(--white);
+
+        /* Border System */
+        --border-primary: var(--secondary-200);
+
+        /* Gradients */
+        --gradient-primary: linear-gradient(
+          135deg,
+          var(--primary-400) 0%,
+          var(--primary-600) 100%
+        );
+        --gradient-subtle: linear-gradient(
+          135deg,
+          var(--primary-50) 0%,
+          var(--secondary-50) 100%
+        );
+
+        /* Shadows */
+        --shadow-glow: 0 0 40px rgba(246, 161, 45, 0.25);
+
+        /* Font Weights */
+        --font-weight-bold: 700;
+        --font-weight-extrabold: 800;
+
+        /* Font Sizes */
+        --font-size-base: 1rem;
+        --font-size-2xl: 1.5rem;
+
+        /* Border Radius */
+        --radius-sm: 0.5rem;
+
+        /* Transitions */
+        --transition-normal: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: 700ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+        /* Secondary Colors */
+        --secondary-50: #fafaf9;
+        --secondary-100: #f5f5f4;
+        --secondary-200: #e7e5e4;
+        --secondary-300: #d6d3d1;
+        --secondary-400: #a8a29e;
+        --secondary-500: #78716c;
+        --secondary-600: #57534e;
+        --secondary-700: #44403c;
+        --secondary-800: #292524;
+        --secondary-900: #1c1917;
+
+        --white: #ffffff;
+        --black: #000000;
+      }
+
+      [data-theme="dark"] {
+        /* Dark Mode Backgrounds */
+        --bg-primary: #0a0a0a;
+        --bg-secondary: #171717;
+        --bg-card: rgba(23, 23, 23, 0.95);
+
+        /* Dark Mode Text */
+        --text-primary: #fafaf9;
+        --text-secondary: #e7e5e4;
+        --text-tertiary: #a8a29e;
+
+        /* Dark Mode Borders */
+        --border-primary: rgba(255, 255, 255, 0.15);
+
+        /* Dark Mode Gradients */
+        --gradient-primary: linear-gradient(
+          135deg,
+          var(--primary-600) 0%,
+          var(--primary-800) 100%
+        );
+        --gradient-subtle: linear-gradient(
+          135deg,
+          var(--secondary-900) 0%,
+          var(--secondary-800) 100%
+        );
+
+        /* Dark Mode Shadows */
+        --shadow-glow: 0 0 50px rgba(246, 161, 45, 0.35);
+      }
+
+      /* Reduced Motion Support */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .loading-logo,
+        .loading-spinner,
+        .loading-progress-fill,
+        .particle,
+        .orbit {
+          animation: none !important;
+        }
+      }
+
+      /* High Contrast Mode Support */
+      @media (prefers-contrast: high) {
+        :root {
+          --primary-500: #ff8c00;
+          --gradient-primary: linear-gradient(135deg, #ff8c00 0%, #ff6f00 100%);
+          --shadow-glow: 0 0 0 3px #ff8c00;
+        }
+
+        .logo-shield {
+          box-shadow: 0 0 0 3px var(--primary-500) !important;
+        }
       }
     </style>
   </head>
   <body data-theme="light">
     <!-- Loading Screen -->
-    <div id="loading-screen" role="status" aria-label="جاري تحميل متجر بروتكتا">
+    <div id="loading-screen" role="status" aria-label="جاري تحميل بروتاكـتا">
       <div class="loading-container">
-        <div class="loading-logo" aria-hidden="true"></div>
-        <div class="loading-spinner" aria-hidden="true"></div>
+        <!-- Logo -->
+        <div class="loading-logo" aria-hidden="true">
+          <div class="logo-shield">
+            <img src="/logo.png" alt="Logo Image" />
+          </div>
+        </div>
 
-        <div class="loading-text">جاري تحميل متجر بروتكتا...</div>
-        <div class="loading-subtitle">أفضل منتجات السلامة في انتظارك</div>
+        <!-- Spinner with Particles -->
+        <div class="loading-spinner" aria-hidden="true">
+          <div class="spinner-core"></div>
+          <div class="spinner-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+          </div>
+        </div>
 
+        <!-- Text -->
+        <div class="loading-text">بروتاكـتا للسلامة</div>
+        <div class="loading-subtitle">جاري تحميل أفضل حلول الحماية...</div>
+
+        <!-- Progress Bar -->
         <div class="loading-progress">
           <div class="loading-progress-fill"></div>
         </div>
@@ -415,8 +580,9 @@
         style="
           text-align: center;
           padding: 50px;
-          font-family: &quot;Inter&quot;, sans-serif;
-          background: #f8fafc;
+          font-family: &quot;Tajawal&quot;, sans-serif;
+          background: var(--bg-primary);
+          color: var(--text-primary);
           min-height: 100vh;
           display: flex;
           flex-direction: column;
@@ -424,34 +590,69 @@
           align-items: center;
         "
       >
-        <h1 style="color: #0c4a6e; margin-bottom: 20px">
-          ⚠️ تمكين JavaScript مطلوب
-        </h1>
+        <div style="margin-bottom: 2rem">
+          <div
+            style="
+              width: 80px;
+              height: 80px;
+              background: var(--gradient-primary);
+              border-radius: 16px;
+              margin: 0 auto 1rem;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-weight: 900;
+              font-size: 32px;
+            "
+          >
+            P
+          </div>
+          <h1
+            style="
+              color: var(--primary-600);
+              margin-bottom: 1rem;
+              font-size: 1.5rem;
+            "
+          >
+            ⚠️ تمكين JavaScript مطلوب
+          </h1>
+        </div>
         <p
           style="
-            color: #475569;
+            color: var(--text-secondary);
             font-size: 1.125rem;
             line-height: 1.6;
             max-width: 600px;
+            margin-bottom: 2rem;
           "
         >
           يبدو أن JavaScript غير مفعل في متصفحك. تحتاج إلى تمكين JavaScript
-          لتشغيل متجر السلامة.
+          لتشغيل متجر بروتاكـتا.
         </p>
-        <div style="margin-top: 30px; color: #64748b">
-          <p>لتمكين JavaScript، يرجى اتباع الخطوات التالية:</p>
+        <div style="color: var(--text-tertiary); text-align: right">
+          <p style="margin-bottom: 1rem; font-weight: 600">
+            لتمكين JavaScript، يرجى اتباع الخطوات التالية:
+          </p>
           <ul
-            style="text-align: right; margin: 20px auto; display: inline-block"
+            style="
+              margin: 0 auto;
+              display: inline-block;
+              text-align: right;
+              padding-right: 1rem;
+            "
           >
-            <li>
+            <li style="margin-bottom: 0.5rem">
               في Chrome: الإعدادات → الخصوصية والأمان → إعدادات الموقع →
               JavaScript
             </li>
-            <li>
+            <li style="margin-bottom: 0.5rem">
               في Firefox: الخيارات → الخصوصية والأمان → الأذونات → تمكين
               JavaScript
             </li>
-            <li>في Safari: التفضيلات → الأمان → تمكين JavaScript</li>
+            <li style="margin-bottom: 0.5rem">
+              في Safari: التفضيلات → الأمان → تمكين JavaScript
+            </li>
           </ul>
         </div>
       </div>
@@ -460,7 +661,7 @@
     <!-- React App Root -->
     <div id="root"></div>
 
-    <!-- Vite will inject the script here -->
+    <!-- Vite script -->
     <script type="module" src="/src/main.jsx"></script>
 
     <!-- Performance Monitoring Script -->
@@ -468,22 +669,32 @@
       window.addEventListener("load", function () {
         document.body.classList.add("app-loaded");
 
+        // Add completion animation
+        const loadingScreen = document.getElementById("loading-screen");
+        if (loadingScreen) {
+          loadingScreen.classList.add("loading-complete");
+        }
+
         setTimeout(() => {
-          const loader = document.getElementById("loading-screen");
-          if (loader) loader.remove();
-        }, 600);
+          if (loadingScreen) loadingScreen.remove();
+        }, 800);
       });
 
-      // Theme detection
+      // Theme detection with CSS variables
       (function () {
         const savedTheme = localStorage.getItem("theme");
         const prefersDark = window.matchMedia(
           "(prefers-color-scheme: dark)"
         ).matches;
-        document.body.setAttribute(
-          "data-theme",
-          savedTheme || (prefersDark ? "dark" : "light")
-        );
+
+        const theme = savedTheme || (prefersDark ? "dark" : "light");
+        document.body.setAttribute("data-theme", theme);
+
+        // Update meta theme-color
+        const themeColor = theme === "dark" ? "#1f2937" : "#3b82f6";
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", themeColor);
       })();
     </script>
 
@@ -500,10 +711,13 @@
           navigator.serviceWorker
             .register("/sw.js")
             .then(function (registration) {
-              console.log("SW registered: ", registration);
+              console.log("Service Worker registered: ", registration);
             })
             .catch(function (registrationError) {
-              console.log("SW registration failed: ", registrationError);
+              console.log(
+                "Service Worker registration failed: ",
+                registrationError
+              );
             });
         });
       }
